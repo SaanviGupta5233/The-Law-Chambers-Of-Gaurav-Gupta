@@ -48,89 +48,45 @@ const API = 'api.php';
       }
 
       async function boot() {
-        const ld = document.getElementById('ld');
-        if (TOK) {
-          try {
-            const me = await api('GET', 'me');
-            ld.classList.add('out');
-            setTimeout(() => (ld.style.display = 'none'), 350);
-            showApp(me.username);
-            return;
-          } catch (e) {
-            clearTok();
-          }
+        const loader = document.getElementById('ld');
+        if (!TOK) {
+          window.location.replace('index.html');
+          return;
         }
-        ld.classList.add('out');
-        setTimeout(() => {
-          ld.style.display = 'none';
-          showLogin();
-        }, 350);
+
+        try {
+          const admin = await api('GET', 'me');
+          showApp(admin.username);
+          loader.classList.add('out');
+          setTimeout(() => (loader.style.display = 'none'), 350);
+        } catch (error) {
+          clearTok();
+          window.location.replace('index.html');
+        }
       }
-      function showLogin() {
-        document.getElementById('login').classList.remove('h');
-        document.getElementById('app').classList.add('h');
-        setTimeout(() => document.getElementById('lu').focus(), 400);
-      }
-      function showApp(u) {
-        document.getElementById('login').classList.add('h');
+
+      function showApp(username) {
         document.getElementById('app').classList.remove('h');
-        document.getElementById('sbu').textContent = u || 'admin';
+        document.getElementById('sbu').textContent = username || 'admin';
         document.getElementById('api-ep').textContent =
-          window.location.origin +
-          window.location.pathname.replace('index.html', '') +
-          `api.php/articles`;
+          new URL('api.php/articles', window.location.href).href;
         loadDash();
         loadTeam();
         loadClients();
       }
 
-      document.getElementById('lbtn').addEventListener('click', doLogin);
-      document.getElementById('lp').addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') doLogin();
-      });
-      document.getElementById('lu').addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') document.getElementById('lp').focus();
-      });
-
-      async function doLogin() {
-        const btn = document.getElementById('lbtn'),
-          err = document.getElementById('lerr');
-        const u = document.getElementById('lu').value.trim(),
-          p = document.getElementById('lp').value.trim();
-        err.classList.remove('s');
-        if (!u || !p) {
-          err.textContent = 'Please enter username and password.';
-          err.classList.add('s');
-          return;
-        }
-        btn.textContent = 'Signing in…';
-        btn.disabled = true;
-        try {
-          const d = await api('POST', 'login', { username: u, password: p });
-          saveTok(d.token);
-          showApp(d.username);
-        } catch (e) {
-          err.textContent = e.message || 'Login failed';
-          err.classList.add('s');
-        } finally {
-          btn.textContent = 'Sign In';
-          btn.disabled = false;
-        }
-      }
       document.getElementById('lobtn').addEventListener('click', async () => {
         try {
           await api('POST', 'logout');
         } catch (_) {}
         clearTok();
-        showLogin();
-        toast('Signed out');
+        window.location.replace('index.html');
       });
 
-      // ── NAVIGATION ──
+      // NAVIGATION
       const PM = {
         dash: ['Dashboard', 'Overview'],
-        arts: ['All Articles', 'Manage Insights content'],
-        upload: ['Upload Article', 'Add new content'],
+        arts: ['Insights Publications', 'Manage Built-In and Recent content'],
         team: ['Team Members', 'Manage access'],
         clients: ['Clients & Matters', 'Master client list'],
         ts: ['Timesheets', 'All team time entries'],
@@ -237,12 +193,13 @@ const API = 'api.php';
           return;
         }
         el.innerHTML =
-          `<table><thead><tr><th>Title</th><th>Category</th><th>Date</th><th>File</th><th>Status</th><th>Actions</th></tr></thead><tbody>` +
+          `<table><thead><tr><th>Title</th><th>Category</th><th>Placement</th><th>Date</th><th>File</th><th>Status</th><th>Actions</th></tr></thead><tbody>` +
           rows
             .map(
               (r) => `<tr>
     <td style="max-width:200px"><div class="tt">${esc(r.title)}</div></td>
     <td><span class="tg">${esc(r.category)}</span></td>
+    <td><span class="tg">${r.publication_type === 'built_in' ? 'Built-In' : 'Recent Upload'}</span></td>
     <td style="font-size:.72rem;color:var(--mu2)">${esc(r.pub_date)}</td>
     <td style="font-size:.7rem;color:var(--mu2)">${r.file_name ? '&#128196; ' + esc(short(r.file_name, 20)) : '—'}</td>
     <td>${r.published ? '<span class="bde bg">Published</span>' : '<span class="bde bd_d">Draft</span>'}</td>
@@ -257,66 +214,96 @@ const API = 'api.php';
           `</tbody></table>`;
       }
 
-      // Upload Article
+      // Publication upload dialog
       document.getElementById('up-f').addEventListener('change', function () {
-        const f = this.files[0];
-        document.getElementById('up-fn').textContent = f
-          ? '&#128206; ' + f.name
-          : '';
+        const file = this.files[0];
+        document.getElementById('up-fn').textContent = file ? file.name : '';
+        if (file) {
+          document.getElementById('up-t').value = file.name
+            .replace(/\.[^.]+$/, '')
+            .replace(/[_-]+/g, ' ');
+        }
       });
+      document.getElementById('open-upload-btn').addEventListener('click', openUploadModal);
+      document.getElementById('sidebar-toggle').addEventListener('click', () => {
+        const sidebar = document.querySelector('.sb');
+        const expanded = !sidebar.classList.toggle('collapsed');
+        const toggle = document.getElementById('sidebar-toggle');
+        toggle.setAttribute('aria-expanded', String(expanded));
+        toggle.setAttribute('aria-label', expanded ? 'Collapse sidebar' : 'Expand sidebar');
+      });
+      document.getElementById('up-close').addEventListener('click', closeUploadModal);
+      document.getElementById('up-cancel').addEventListener('click', closeUploadModal);
       document.getElementById('upbtn').addEventListener('click', doUpload);
+
+      function openUploadModal() {
+        clearUpload();
+        openMo('mo-upload');
+        document.getElementById('up-f').focus();
+      }
+      function closeUploadModal() {
+        closeMo('mo-upload');
+      }
       async function doUpload() {
-        const title = document.getElementById('up-t').value.trim(),
-          cat = document.getElementById('up-c').value,
-          date = document.getElementById('up-d').value.trim(),
-          summ = document.getElementById('up-s').value.trim(),
-          pub = document.getElementById('up-pub').value,
-          file = document.getElementById('up-f').files[0];
-        const st = document.getElementById('up-st');
-        if (!title || !cat || !date || !summ) {
-          st.style.color = 'var(--re)';
-          st.textContent = '⚠ Fill all required fields.';
+        const title = document.getElementById('up-t').value.trim();
+        const summary = document.getElementById('up-s').value.trim();
+        const category = document.getElementById('up-c').value || 'General';
+        const type = document.querySelector('input[name="publication_type"]:checked')?.value;
+        const file = document.getElementById('up-f').files[0];
+        const status = document.getElementById('up-st');
+        const button = document.getElementById('upbtn');
+
+        if (!file || !title || !summary || !type) {
+          status.style.color = 'var(--re)';
+          status.textContent = 'Choose a file, add a title and description, and select a destination.';
           return;
         }
-        const fd = new FormData();
-        fd.append('title', title);
-        fd.append('category', cat);
-        fd.append('pub_date', date);
-        fd.append('summary', summ);
-        fd.append('published', pub);
-        if (file) fd.append('file', file);
-        const btn = document.getElementById('upbtn');
-        btn.disabled = true;
-        btn.textContent = 'Uploading…';
-        st.style.color = 'var(--mu2)';
-        st.textContent = 'Saving…';
+
+        const form = new FormData();
+        form.append('title', title);
+        form.append('category', category);
+        form.append('pub_date', new Date().toLocaleDateString('en-US', {
+          month: 'long',
+          year: 'numeric',
+        }));
+        form.append('summary', summary);
+        form.append('published', '1');
+        form.append('publication_type', type);
+        form.append('file', file);
+
+        button.disabled = true;
+        button.textContent = 'Uploading…';
+        status.style.color = 'var(--mu2)';
+        status.textContent = 'Saving publication…';
+
         try {
-          await api('POST', 'admin/articles', fd, true);
-          st.style.color = 'var(--gr)';
-          st.textContent = '✓ Article uploaded!';
-          toast('Article published ✓', 'ok');
+          await api('POST', 'admin/articles', form, true);
+          toast(type === 'built_in' ? 'Added to Built-In Publications' : 'Added to Recent Uploads', 'ok');
           clearUpload();
+          closeUploadModal();
+          loadArts();
           loadDash();
-        } catch (e) {
-          st.style.color = 'var(--re)';
-          st.textContent = '✗ ' + e.message;
+        } catch (error) {
+          status.style.color = 'var(--re)';
+          status.textContent = error.message || 'Upload failed.';
           toast('Upload failed', 'er');
         } finally {
-          btn.disabled = false;
-          btn.textContent = '⬆ Upload Article';
+          button.disabled = false;
+          button.innerHTML = '&#8679; Upload';
         }
       }
       function clearUpload() {
-        ['up-t', 'up-d', 'up-s'].forEach(
-          (id) => (document.getElementById(id).value = ''),
-        );
-        document.getElementById('up-c').value = '';
-        document.getElementById('up-pub').value = '1';
+        document.getElementById('up-t').value = '';
+        document.getElementById('up-s').value = '';
+        document.getElementById('up-c').value = 'General';
+        document.querySelector('input[name="publication_type"][value="recent_upload"]').checked = true;
         document.getElementById('up-f').value = '';
         document.getElementById('up-fn').textContent = '';
         document.getElementById('up-st').textContent = '';
+        document.getElementById('up-st').style.color = '';
+        document.getElementById('upbtn').disabled = false;
+        document.getElementById('upbtn').innerHTML = '&#8679; Upload';
       }
-
       // Edit Article
       function openEditArt(id) {
         const a = ALL_ARTS.find((x) => x.id === id);
@@ -326,6 +313,7 @@ const API = 'api.php';
         document.getElementById('ea-s').value = a.summary;
         document.getElementById('ea-d').value = a.pub_date;
         document.getElementById('ea-pub').value = String(a.published);
+        document.getElementById('ea-type').value = a.publication_type || 'recent_upload';
         document.getElementById('ea-fn').textContent = '';
         document.getElementById('ea-f').value = '';
         const sel = document.getElementById('ea-c');
@@ -339,6 +327,7 @@ const API = 'api.php';
           date = document.getElementById('ea-d').value.trim(),
           summ = document.getElementById('ea-s').value.trim(),
           pub = document.getElementById('ea-pub').value,
+          type = document.getElementById('ea-type').value,
           file = document.getElementById('ea-f').files[0];
         if (!title || !cat || !date || !summ) {
           toast('Fill all required fields', 'er');
@@ -350,6 +339,7 @@ const API = 'api.php';
         fd.append('pub_date', date);
         fd.append('summary', summ);
         fd.append('published', pub);
+        fd.append('publication_type', type);
         if (file) fd.append('file', file);
         const btn = document.getElementById('ea-save');
         btn.disabled = true;
@@ -915,7 +905,7 @@ All their timesheet and expense records will remain but they will lose access.`)
           st.textContent = '✓ ' + r.message;
           setTimeout(() => {
             clearTok();
-            showLogin();
+            window.location.replace('index.html');
           }, 1800);
         } catch (e) {
           st.style.color = 'var(--re)';
@@ -970,10 +960,7 @@ var extractedInlineHandlers = {
       gp('exp')
     },
     3: function (event) {
-      gp('upload')
-    },
-    4: function (event) {
-      clearUpload()
+      openUploadModal()
     },
     5: function (event) {
       openAddTeam()

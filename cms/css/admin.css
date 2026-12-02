@@ -213,15 +213,59 @@
         border-right: 1px solid var(--bd);
         display: flex;
         flex-direction: column;
+        transition: width 0.2s ease;
+      }
+      .sb.collapsed {
+        width: 72px;
       }
       .sbb {
         padding: 1.4rem 1.2rem 1.1rem;
         border-bottom: 1px solid var(--bd);
       }
+      .sbb-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
       .sbb .ico {
         font-size: 1rem;
         color: var(--gold);
         margin-bottom: 0.4rem;
+      }
+      .sidebar-toggle {
+        background: transparent;
+        border: 1px solid var(--bd2);
+        color: var(--mu2);
+        width: 30px;
+        height: 28px;
+        cursor: pointer;
+      }
+      .sidebar-toggle:hover {
+        color: var(--gold);
+        border-color: var(--bd);
+      }
+      .sidebar-upload {
+        margin: 0.8rem 0.8rem 0.4rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.55rem;
+        background: var(--gold);
+        border: 0;
+        color: var(--dk);
+        min-height: 40px;
+        padding: 0.6rem 0.7rem;
+        font-size: 0.62rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        cursor: pointer;
+      }
+      .sidebar-upload:hover {
+        background: var(--gl);
+      }
+      .sidebar-upload-icon {
+        font-size: 1rem;
       }
       .sbb h2 {
         font-family: 'Cormorant Garamond', serif;
@@ -333,6 +377,50 @@
       .lob:hover {
         border-color: var(--re);
         color: var(--re);
+      }
+      .sb.collapsed .sbb {
+        padding: 0.8rem 0.4rem;
+      }
+      .sb.collapsed .sbb h2,
+      .sb.collapsed .sbb small,
+      .sb.collapsed .sg,
+      .sb.collapsed .sidebar-upload-label,
+      .sb.collapsed .ub > div:not(.ua) {
+        display: none;
+      }
+      .sb.collapsed .sbb-top {
+        flex-direction: column;
+        gap: 0.35rem;
+      }
+      .sb.collapsed .sbb .ico {
+        margin: 0;
+      }
+      .sb.collapsed .sidebar-upload {
+        margin: 0.6rem 0.5rem;
+        padding: 0.55rem 0.2rem;
+      }
+      .sb.collapsed .ni {
+        justify-content: center;
+        gap: 0;
+        padding: 0.72rem 0.2rem;
+        font-size: 0;
+      }
+      .sb.collapsed .ni .ic {
+        font-size: 0.9rem;
+      }
+      .sb.collapsed .sbf {
+        padding: 0.8rem 0.35rem;
+      }
+      .sb.collapsed .ub {
+        justify-content: center;
+      }
+      .sb.collapsed .lob {
+        font-size: 0;
+        padding: 0.55rem 0.2rem;
+      }
+      .sb.collapsed .lob::after {
+        content: '↪';
+        font-size: 0.9rem;
       }
 
       /* MAIN */
@@ -816,6 +904,50 @@
       .mb {
         padding: 1.6rem;
       }
+      .upload-box {
+        max-width: 540px;
+      }
+      .upload-form .fg {
+        margin-bottom: 0.9rem;
+      }
+      .upload-form textarea {
+        min-height: 82px;
+        resize: vertical;
+      }
+      .publication-type {
+        border: 1px solid var(--bd2);
+        padding: 0.8rem 1rem 0.95rem;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.65rem;
+      }
+      .publication-type legend {
+        color: var(--gold);
+        font-size: 0.6rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        padding: 0 0.35rem;
+      }
+      .publication-type label {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.7rem;
+        background: var(--dk3);
+        border: 1px solid var(--bd2);
+        color: var(--mu2);
+        font-size: 0.7rem;
+        cursor: pointer;
+      }
+      .publication-type label:has(input:checked) {
+        border-color: var(--gold);
+        color: var(--cr);
+        background: var(--gd);
+      }
+      .publication-type input {
+        accent-color: var(--gold);
+        margin: 0;
+      }
       .mf {
         padding: 1rem 1.6rem;
         border-top: 1px solid var(--bd);
@@ -932,6 +1064,15 @@
         }
         .fr2,
         .fr3 {
+          grid-template-columns: 1fr;
+        }
+        .sb {
+          width: min(210px, 68vw);
+        }
+        .sb.collapsed {
+          width: 64px;
+        }
+        .publication-type {
           grid-template-columns: 1fr;
         }
       }

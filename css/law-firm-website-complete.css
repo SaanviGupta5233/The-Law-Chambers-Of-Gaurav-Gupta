@@ -841,6 +841,9 @@
         font-size: 0.82rem;
         text-align: center;
       }
+      .cms-featured-grid[hidden] {
+        display: none;
+      }
       .insight-card:hover {
         border-color: rgba(184, 154, 90, 0.45);
       }

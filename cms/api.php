@@ -320,15 +320,17 @@ function handle_admin_stats(): void {
 // ══════════════════════════════════════════════════════════
 function handle_pub_list(): void {
     $cat=($_GET['category']??''); $limit=min((int)($_GET['limit']??50),100); $off=(int)($_GET['offset']??0);
-    $sql="SELECT id,title,category,summary,pub_date,file_name,file_type,file_size,published,created_at FROM lcgg_articles WHERE published=1";
+    $type=$_GET['type']??'';
+    $sql="SELECT id,title,category,summary,publication_type,pub_date,file_name,file_type,file_size,published,created_at FROM lcgg_articles WHERE published=1";
     $p=[];
     if($cat){$sql.=" AND category=?";$p[]=$cat;}
+    if(in_array($type,['built_in','recent_upload'],true)){$sql.=" AND publication_type=?";$p[]=$type;}
     $sql.=" ORDER BY created_at DESC LIMIT ? OFFSET ?"; $p[]=$limit; $p[]=$off;
     $st=db()->prepare($sql); $st->execute($p);
     json_out(['articles'=>$st->fetchAll(),'total'=>$st->rowCount()]);
 }
 function handle_pub_article(string $id): void {
-    $row=db()->prepare("SELECT id,title,category,summary,pub_date,file_name,file_type,file_size,published,created_at FROM lcgg_articles WHERE id=? AND published=1")->then_fetch([$id]);
+    $row=db()->prepare("SELECT id,title,category,summary,publication_type,pub_date,file_name,file_type,file_size,published,created_at FROM lcgg_articles WHERE id=? AND published=1")->then_fetch([$id]);
     if(!$row) json_error('Not found',404);
     json_out($row);
 }
@@ -344,11 +346,14 @@ function handle_admin_art_list(): void {
 }
 function handle_admin_art_create(): void {
     [$title,$cat,$summ,$date,$pub]=req_post(['title','category','summary','pub_date'],['published'=>1]);
+    $type=$_POST['publication_type']??'recent_upload';
+    if(!in_array($type,['built_in','recent_upload'],true)) json_error('Invalid publication type');
+    if(empty($_FILES['file']['name'])) json_error('A publication file is required');
     [$fn,$fp,$fs,$ft]=[null,null,0,null];
-    if(!empty($_FILES['file']['name'])) [$fn,$fp,$fs,$ft]=save_upload($_FILES['file']);
+    [$fn,$fp,$fs,$ft]=save_upload($_FILES['file']);
     $id=uuid4();
-    db()->prepare("INSERT INTO lcgg_articles (id,title,category,summary,pub_date,file_name,file_path,file_size,file_type,published) VALUES (?,?,?,?,?,?,?,?,?,?)")
-        ->execute([$id,$title,$cat,$summ,$date,$fn,$fp,$fs,$ft,$pub]);
+    db()->prepare("INSERT INTO lcgg_articles (id,title,category,summary,publication_type,pub_date,file_name,file_path,file_size,file_type,published) VALUES (?,?,?,?,?,?,?,?,?,?,?)")
+        ->execute([$id,$title,$cat,$summ,$type,$date,$fn,$fp,$fs,$ft,$pub]);
     json_out(db()->prepare("SELECT * FROM lcgg_articles WHERE id=?")->then_fetch([$id]),201);
 }
 function handle_admin_art_update(string $id): void {
@@ -356,14 +361,16 @@ function handle_admin_art_update(string $id): void {
     if(!$ex) json_error('Not found',404);
     $title=$_POST['title']??$ex['title']; $cat=$_POST['category']??$ex['category'];
     $summ=$_POST['summary']??$ex['summary']; $date=$_POST['pub_date']??$ex['pub_date'];
+    $type=$_POST['publication_type']??$ex['publication_type'];
+    if(!in_array($type,['built_in','recent_upload'],true)) json_error('Invalid publication type');
     $pub=isset($_POST['published'])?(int)$_POST['published']:$ex['published'];
     [$fn,$fp,$fs,$ft]=[$ex['file_name'],$ex['file_path'],$ex['file_size'],$ex['file_type']];
     if(!empty($_FILES['file']['name'])){
         if($ex['file_path']){$old=UPLOAD_DIR.'/'.$ex['file_path'];if(file_exists($old))@unlink($old);}
         [$fn,$fp,$fs,$ft]=save_upload($_FILES['file']);
     }
-    db()->prepare("UPDATE lcgg_articles SET title=?,category=?,summary=?,pub_date=?,file_name=?,file_path=?,file_size=?,file_type=?,published=?,updated_at=NOW() WHERE id=?")
-        ->execute([$title,$cat,$summ,$date,$fn,$fp,$fs,$ft,$pub,$id]);
+    db()->prepare("UPDATE lcgg_articles SET title=?,category=?,summary=?,publication_type=?,pub_date=?,file_name=?,file_path=?,file_size=?,file_type=?,published=?,updated_at=NOW() WHERE id=?")
+        ->execute([$title,$cat,$summ,$type,$date,$fn,$fp,$fs,$ft,$pub,$id]);
     json_out(db()->prepare("SELECT * FROM lcgg_articles WHERE id=?")->then_fetch([$id]));
 }
 function handle_admin_art_delete(string $id): void {

@@ -25,3 +25,5 @@ The public website can be previewed with a static server. The CMS login, databas
 and published insights require PHP and MySQL, so use a PHP-enabled local server
 such as XAMPP or the production host for those features. Configure `cms/includes/config.php`
 and import `cms/setup.sql` before signing in.
+If your database was set up earlier, run `cms/add-publication-type.sql` once so
+uploaded items can be separated into Built-In Publications and Recent Uploads.

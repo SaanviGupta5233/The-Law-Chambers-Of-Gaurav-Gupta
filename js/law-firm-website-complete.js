@@ -1,6 +1,13 @@
 // ── UTILITY ──────────────────────────────────────
       // ── DISCLAIMER ───────────────────────────────────
+      var DISCLAIMER_STORAGE_KEY = 'lcgg_disclaimer_accepted_v1';
+
       function acceptSite() {
+        try {
+          localStorage.setItem(DISCLAIMER_STORAGE_KEY, 'yes');
+        } catch (error) {
+          // Keep the current visit usable if browser storage is unavailable.
+        }
         document.getElementById('disclaimer-overlay').classList.add('hidden');
         document.body.style.overflow = '';
       }
@@ -85,21 +92,37 @@
       }
 
       // ── PUBLISHED INSIGHTS ──────────────────────────
-      async function renderInsights() {
-        var container = document.getElementById('dynamic-insights-grid');
+      function renderInsights() {
+        loadPublicationGrid('built_in', 'cms-featured-grid', '', true);
+        loadPublicationGrid(
+          'recent_upload',
+          'dynamic-insights-grid',
+          'No recent uploads yet.',
+        );
+      }
+
+      async function loadPublicationGrid(type, containerId, emptyMessage, hideWhenEmpty) {
+        var container = document.getElementById(containerId);
         if (!container) return;
 
+        container.hidden = false;
         container.classList.add('insights-empty');
-        container.textContent = 'Loading published insights…';
+        container.textContent = 'Loading publications…';
 
         try {
-          var response = await fetch('cms/api.php/articles?limit=50');
-          if (!response.ok) throw new Error('Could not load insights');
+          var response = await fetch(
+            'cms/api.php/articles?type=' + encodeURIComponent(type) + '&limit=50',
+          );
+          if (!response.ok) throw new Error('Could not load publications');
 
           var result = await response.json();
           var articles = Array.isArray(result.articles) ? result.articles : [];
           if (!articles.length) {
-            container.textContent = 'No published insights yet.';
+            if (hideWhenEmpty) {
+              container.hidden = true;
+            } else {
+              container.textContent = emptyMessage;
+            }
             return;
           }
 
@@ -113,39 +136,36 @@
 
             var meta = document.createElement('div');
             meta.className = 'insight-meta';
-
             var category = document.createElement('div');
             category.className = 'tag';
             category.textContent = article.category || 'Insight';
-
             var title = document.createElement('h4');
-            title.textContent = article.title || 'Untitled insight';
+            title.textContent = article.title || 'Untitled publication';
             meta.append(category, title);
 
             var summary = document.createElement('p');
             summary.textContent = article.summary || '';
-
             var footer = document.createElement('div');
             footer.className = 'insight-footer';
-
             var date = document.createElement('span');
             date.className = 'date';
             date.textContent = article.pub_date || '';
-
             var readMore = document.createElement('span');
             readMore.className = 'read-more';
-            readMore.textContent = 'Read PDF →';
+            readMore.textContent = 'Read publication →';
             footer.append(date, readMore);
             card.append(meta, summary, footer);
             return card;
           });
-
           container.replaceChildren.apply(container, cards);
         } catch (error) {
-          container.textContent = 'Insights are temporarily unavailable.';
+          if (hideWhenEmpty) {
+            container.hidden = true;
+          } else {
+            container.textContent = 'Recent uploads are temporarily unavailable.';
+          }
         }
       }
-
       // Route old admin shortcuts to the secured CMS login page.
       function showAdminLogin() {
         window.location.href = 'cms/index.html';
@@ -279,7 +299,19 @@
       // ── INIT ────────────────────────────────────
       renderInsights();
       checkHash();
-      document.body.style.overflow = 'hidden'; // locked until disclaimer accepted
+      var disclaimerAccepted = false;
+      try {
+        disclaimerAccepted =
+          localStorage.getItem(DISCLAIMER_STORAGE_KEY) === 'yes';
+      } catch (error) {
+        // Show the notice when browser storage is unavailable.
+      }
+
+      if (disclaimerAccepted) {
+        document.getElementById('disclaimer-overlay').classList.add('hidden');
+      } else {
+        document.body.style.overflow = 'hidden';
+      }
 
 
 // Bind the original inline handlers from data attributes.

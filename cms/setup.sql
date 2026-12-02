@@ -10,6 +10,7 @@ CREATE TABLE IF NOT EXISTS `lcgg_articles` (
   `title`       VARCHAR(500)  NOT NULL,
   `category`    VARCHAR(100)  NOT NULL,
   `summary`     TEXT          NOT NULL,
+  `publication_type` VARCHAR(24) NOT NULL DEFAULT 'recent_upload',
   `pub_date`    VARCHAR(100)  NOT NULL,
   `file_name`   VARCHAR(500)  DEFAULT NULL,
   `file_path`   VARCHAR(500)  DEFAULT NULL,
