@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>LCGG — Team Portal</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Jost:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/team.css" />
+  </head>
+  <body>
+    <div id="ld"><div class="lspin"></div></div>
+
+    <!-- LOGIN -->
+    <div id="login" class="h">
+      <div class="lw">
+        <div class="lm">
+          <div class="lseal">&#9878;</div>
+          <h1>Law Chambers of Gaurav Gupta</h1>
+          <p>Team Portal</p>
+        </div>
+        <div class="lcard">
+          <div class="lerr" id="lerr"></div>
+          <div class="lf">
+            <label>Email Address</label
+            ><input
+              id="le"
+              type="email"
+              placeholder="your@email.com"
+              autocomplete="email"
+            />
+          </div>
+          <div class="lf">
+            <label>Password</label
+            ><input
+              id="lp"
+              type="password"
+              placeholder="Your password"
+              autocomplete="current-password"
+            />
+          </div>
+          <button class="lbtn" id="lbtn">Sign In to Team Portal</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- APP -->
+    <div id="app" class="h moved-inline-style-001">
+      <div class="top">
+        <div class="top-brand">
+          <div class="top-seal">&#9878;</div>
+          <div>
+            <h1>Team Portal</h1>
+            <small>Law Chambers of Gaurav Gupta</small>
+          </div>
+        </div>
+        <div class="top-right">
+          <div class="top-user">
+            <div class="top-un" id="top-name">—</div>
+            <div class="top-ud" id="top-desig">—</div>
+          </div>
+          <button class="top-lo" id="lobtn">Sign Out</button>
+        </div>
+      </div>
+      <div class="body">
+        <aside class="sb">
+          <div class="sg">Overview</div>
+          <div class="ni on" data-p="home">
+            <span class="ic">&#9642;</span>My Summary
+          </div>
+          <div class="sg">Timesheet</div>
+          <div class="ni" data-p="log-ts">
+            <span class="ic">&#128336;</span>Log Hours
+          </div>
+          <div class="ni" data-p="my-ts">
+            <span class="ic">&#128200;</span>My Timesheets
+          </div>
+          <div class="sg">Expenses</div>
+          <div class="ni" data-p="log-exp">
+            <span class="ic">&#128176;</span>Log Expense
+          </div>
+          <div class="ni" data-p="my-exp">
+            <span class="ic">&#128203;</span>My Expenses
+          </div>
+          <div class="sg">Account</div>
+          <div class="ni" data-p="acct">
+            <span class="ic">&#9881;</span>My Account
+          </div>
+        </aside>
+        <div class="mn">
+          <!-- HOME -->
+          <div class="pn on" id="p-home">
+            <div class="sh">
+              <div>
+                <h2>My Summary</h2>
+                <p id="home-month">This month</p>
+              </div>
+              <div class="moved-inline-style-002">
+                <button class="bt bt-g" data-inline-click="1">
+                  &#43; Log Hours</button
+                ><button class="bt bt-o" data-inline-click="2">
+                  &#43; Log Expense
+                </button>
+              </div>
+            </div>
+            <div class="scr">
+              <div class="sc">
+                <div class="scn" id="hm-hrs">—</div>
+                <div class="scl">Hours This Month</div>
+              </div>
+              <div class="sc o">
+                <div class="scn" id="hm-exp">—</div>
+                <div class="scl">Expenses This Month</div>
+              </div>
+              <div class="sc g">
+                <div class="scn" id="hm-pend">—</div>
+                <div class="scl">Pending Approval</div>
+              </div>
+            </div>
+            <div class="sh moved-inline-style-003">
+              <div><h2 class="moved-inline-style-004">Recent Timesheets</h2></div>
+              <button class="bt bt-o bt-sm" data-inline-click="3">
+                View All
+              </button>
+            </div>
+            <div class="tw moved-inline-style-005" id="hm-ts-tbl"></div>
+            <div class="sh">
+              <div><h2 class="moved-inline-style-006">Recent Expenses</h2></div>
+              <button class="bt bt-o bt-sm" data-inline-click="4">
+                View All
+              </button>
+            </div>
+            <div class="tw" id="hm-exp-tbl"></div>
+          </div>
+
+          <!-- LOG TIMESHEET -->
+          <div class="pn" id="p-log-ts">
+            <div class="sh">
+              <div>
+                <h2>Log Hours</h2>
+                <p>Record your work for a client / matter</p>
+              </div>
+            </div>
+            <div class="fc">
+              <div class="fc-title" id="ts-form-title">New Timesheet Entry</div>
+              <input type="hidden" id="ts-edit-id" />
+              <div class="fr2">
+                <div class="fg">
+                  <label>Date *</label><input id="ts-date" type="date" />
+                </div>
+                <div class="fg">
+                  <label>Hours Spent *</label
+                  ><input
+                    id="ts-hrs"
+                    type="number"
+                    min="0.25"
+                    max="24"
+                    step="0.25"
+                    placeholder="e.g. 3.5"
+                  />
+                </div>
+              </div>
+              <div class="fr2">
+                <div class="fg">
+                  <label>Client / Matter *</label>
+                  <select id="ts-client">
+                    <option value="">Select client…</option>
+                  </select>
+                  <div class="hint">Can't find? Type the name below</div>
+                </div>
+                <div class="fg">
+                  <label>Or type client name</label
+                  ><input
+                    id="ts-client-text"
+                    type="text"
+                    placeholder="Free-type if not in list"
+                  />
+                </div>
+              </div>
+              <div class="fr2">
+                <div class="fg">
+                  <label>Nature of Work *</label>
+                  <select id="ts-wtype">
+                    <option value="">Select…</option>
+                    <option>Advisory / Consultation</option>
+                    <option>Drafting / Research</option>
+                    <option>Hearing / Court Appearance</option>
+                    <option>Filing / Compliance</option>
+                    <option>Client Meeting</option>
+                    <option>Internal Meeting</option>
+                    <option>Due Diligence</option>
+                    <option>Document Review</option>
+                    <option>Correspondence</option>
+                    <option>Training / Learning</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+                <div class="fg">
+                  <label>Billable?</label>
+                  <select id="ts-bill">
+                    <option value="1">Yes — Billable to Client</option>
+                    <option value="0">No — Internal / Non-billable</option>
+                  </select>
+                </div>
+              </div>
+              <div class="fg">
+                <label>Description / Notes</label
+                ><textarea
+                  id="ts-desc"
+                  placeholder="Brief description of work done (optional but recommended)"
+                ></textarea>
+              </div>
+              <div class="fst" id="ts-st"></div>
+              <div class="moved-inline-style-007">
+                <button class="bt bt-g" id="ts-submit">&#43; Save Entry</button
+                ><button class="bt bt-o" data-inline-click="5">Clear</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- MY TIMESHEETS -->
+          <div class="pn" id="p-my-ts">
+            <div class="sh">
+              <div>
+                <h2>My Timesheets</h2>
+                <p>Your work hours log</p>
+              </div>
+              <button class="bt bt-g" data-inline-click="6">
+                &#43; New Entry
+              </button>
+            </div>
+            <div class="fil">
+              <div>
+                <label>From</label
+                ><input type="date" id="mts-from" data-inline-change="1" />
+              </div>
+              <div>
+                <label>To</label
+                ><input type="date" id="mts-to" data-inline-change="2" />
+              </div>
+              <div class="moved-inline-style-008">
+                <button class="bt bt-o" data-inline-click="7">
+                  This Month
+                </button>
+              </div>
+            </div>
+            <div
+             
+             class="moved-inline-style-009">
+              Total hours:
+              <strong id="mts-tot" class="moved-inline-style-010">—</strong>
+            </div>
+            <div class="tw" id="my-ts-tbl"></div>
+          </div>
+
+          <!-- LOG EXPENSE -->
+          <div class="pn" id="p-log-exp">
+            <div class="sh">
+              <div>
+                <h2>Log Expense</h2>
+                <p>Record an expenditure for reimbursement</p>
+              </div>
+            </div>
+            <div class="fc">
+              <div class="fc-title" id="exp-form-title">New Expense Entry</div>
+              <input type="hidden" id="exp-edit-id" />
+              <div class="fr2">
+                <div class="fg">
+                  <label>Date *</label><input id="exp-date" type="date" />
+                </div>
+                <div class="fg">
+                  <label>Amount (₹) *</label
+                  ><input
+                    id="exp-amt"
+                    type="number"
+                    min="0.01"
+                    step="0.01"
+                    placeholder="e.g. 250.00"
+                  />
+                </div>
+              </div>
+              <div class="fr2">
+                <div class="fg">
+                  <label>Client / Matter *</label>
+                  <select id="exp-client">
+                    <option value="">Select client…</option>
+                  </select>
+                  <div class="hint">Can't find? Type the name below</div>
+                </div>
+                <div class="fg">
+                  <label>Or type client name</label
+                  ><input
+                    id="exp-client-text"
+                    type="text"
+                    placeholder="Free-type if not in list"
+                  />
+                </div>
+              </div>
+              <div class="fr2">
+                <div class="fg">
+                  <label>Nature of Expense *</label>
+                  <select id="exp-cat">
+                    <option value="">Select category…</option>
+                    <option>Filing Fees / Court Fees</option>
+                    <option>Stamp Duty</option>
+                    <option>Travel — Local</option>
+                    <option>Travel — Outstation</option>
+                    <option>Accommodation</option>
+                    <option>Meals / Entertainment</option>
+                    <option>Courier / Postage</option>
+                    <option>Printing / Stationery</option>
+                    <option>Research / Subscription</option>
+                    <option>Communication</option>
+                    <option>Miscellaneous</option>
+                  </select>
+                </div>
+                <div class="fg">
+                  <label>Billable to Client?</label>
+                  <select id="exp-bill">
+                    <option value="1">Yes — Billable</option>
+                    <option value="0">No — Internal</option>
+                  </select>
+                </div>
+              </div>
+              <div class="fg">
+                <label>Description / Notes</label
+                ><textarea
+                  id="exp-desc"
+                  placeholder="Details about the expense — e.g. purpose, vendor, reference no."
+                ></textarea>
+              </div>
+              <div class="fg">
+                <label
+                  >Receipt / Supporting Document (PDF or Image, max 10MB)</label
+                >
+                <div class="drop" id="expdrp">
+                  <input
+                    type="file"
+                    id="exp-rcpt"
+                    accept=".pdf,.jpg,.jpeg,.png"
+                  />
+                  <div class="di">&#128206;</div>
+                  <div class="dt">
+                    Attach receipt (optional but recommended)
+                  </div>
+                  <div class="dn" id="exp-rcpt-name"></div>
+                </div>
+              </div>
+              <div class="fst" id="exp-st"></div>
+              <div class="moved-inline-style-011">
+                <button class="bt bt-g" id="exp-submit">
+                  &#43; Submit Expense</button
+                ><button class="bt bt-o" data-inline-click="8">Clear</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- MY EXPENSES -->
+          <div class="pn" id="p-my-exp">
+            <div class="sh">
+              <div>
+                <h2>My Expenses</h2>
+                <p>Your submitted expense claims</p>
+              </div>
+              <button class="bt bt-g" data-inline-click="9">
+                &#43; New Expense
+              </button>
+            </div>
+            <div class="fil">
+              <div>
+                <label>From</label
+                ><input type="date" id="mexp-from" data-inline-change="3" />
+              </div>
+              <div>
+                <label>To</label
+                ><input type="date" id="mexp-to" data-inline-change="4" />
+              </div>
+              <div>
+                <label>Status</label
+                ><select id="mexp-status" data-inline-change="5">
+                  <option value="">All</option>
+                  <option value="pending">Pending</option>
+                  <option value="approved">Approved</option>
+                  <option value="rejected">Rejected</option>
+                </select>
+              </div>
+              <div class="moved-inline-style-012">
+                <button class="bt bt-o" data-inline-click="10">
+                  This Month
+                </button>
+              </div>
+            </div>
+            <div
+             
+             class="moved-inline-style-013">
+              Total amount:
+              <strong id="mexp-tot" class="moved-inline-style-014">—</strong>
+            </div>
+            <div class="tw" id="my-exp-tbl"></div>
+          </div>
+
+          <!-- ACCOUNT -->
+          <div class="pn" id="p-acct">
+            <div class="sh">
+              <div>
+                <h2>My Account</h2>
+                <p>Update your login password</p>
+              </div>
+            </div>
+            <div class="fc moved-inline-style-015">
+              <div class="fc-title">Change Password</div>
+              <div class="fg">
+                <label>Current Password</label
+                ><input id="acct-cur" type="password" />
+              </div>
+              <div class="fg">
+                <label>New Password</label
+                ><input
+                  id="acct-new"
+                  type="password"
+                  placeholder="Min 6 characters"
+                />
+              </div>
+              <div class="fg">
+                <label>Confirm New Password</label
+                ><input id="acct-cf" type="password" />
+              </div>
+              <div
+                id="acct-st"
+               
+               class="moved-inline-style-016"></div>
+              <button class="bt bt-g" id="acct-save">Update Password</button>
+            </div>
+          </div>
+        </div>
+        <!-- /mn -->
+      </div>
+      <!-- /body -->
+    </div>
+    <!-- /app -->
+
+    <!-- Edit TS Modal -->
+    <div class="mo h" id="mo-ts">
+      <div class="mbox">
+        <div class="mh">
+          <h3>Edit Timesheet Entry</h3>
+          <button class="mc" data-inline-click="11">&#10005;</button>
+        </div>
+        <div class="mb">
+          <input type="hidden" id="mts-id" />
+          <div class="fr2">
+            <div class="fg">
+              <label>Date *</label><input id="mts-date" type="date" />
+            </div>
+            <div class="fg">
+              <label>Hours *</label
+              ><input
+                id="mts-hrs"
+                type="number"
+                min="0.25"
+                max="24"
+                step="0.25"
+              />
+            </div>
+          </div>
+          <div class="fg">
+            <label>Client Name *</label><input id="mts-cl" type="text" />
+          </div>
+          <div class="fr2">
+            <div class="fg">
+              <label>Nature of Work *</label
+              ><select id="mts-wt">
+                <option>Advisory / Consultation</option>
+                <option>Drafting / Research</option>
+                <option>Hearing / Court Appearance</option>
+                <option>Filing / Compliance</option>
+                <option>Client Meeting</option>
+                <option>Internal Meeting</option>
+                <option>Due Diligence</option>
+                <option>Document Review</option>
+                <option>Correspondence</option>
+                <option>Training / Learning</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="fg">
+              <label>Billable?</label
+              ><select id="mts-bill">
+                <option value="1">Yes</option>
+                <option value="0">No</option>
+              </select>
+            </div>
+          </div>
+          <div class="fg">
+            <label>Description</label><textarea id="mts-desc"></textarea>
+          </div>
+          <div class="fst" id="mts-st"></div>
+        </div>
+        <div class="mf">
+          <button class="bt bt-o" data-inline-click="12">Cancel</button
+          ><button class="bt bt-g" id="mts-save">Save Changes</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="tw"></div>
+
+    <script src="js/team.js"></script>
+  </body>
+</html>

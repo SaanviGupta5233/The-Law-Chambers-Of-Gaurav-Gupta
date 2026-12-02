@@ -1,0 +1,6 @@
+Options -Indexes
+ServerSignature Off
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^cms/includes/ - [F,L]
+</IfModule>

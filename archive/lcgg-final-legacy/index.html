@@ -1,0 +1,2576 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Law Chambers of Gaurav Gupta — Advocates &amp; Legal Consultants
+    </title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- ══ DISCLAIMER ══ -->
+    <div id="disclaimer-overlay">
+      <div class="modal">
+        <div class="modal-header">
+          <div class="modal-crest">⚖</div>
+          <h2>Legal Notice &amp; Disclaimer</h2>
+          <p class="sub">Please read carefully before proceeding</p>
+        </div>
+        <div class="modal-body">
+          <h3>Important Notice</h3>
+          <div class="disclaimer-box">
+            <p>
+              In accordance with the rules established by the Bar Council of
+              India, advocates and law firms are prohibited from advertising
+              their services or soliciting work through public communication.
+              This website is maintained purely for informational purposes and
+              must not be construed as an advertisement or solicitation of any
+              kind.
+            </p>
+            <p>
+              This website and our firm have no intention of soliciting clients
+              through this platform. Any decisions you make based solely on the
+              information available here are entirely your own responsibility,
+              and we shall not be held liable for the consequences of any such
+              decisions.
+            </p>
+            <p>
+              By clicking
+              <strong class="moved-inline-style-001">ACCEPT</strong>, you
+              confirm that: (a) the content on this website does not constitute
+              advertising or solicitation; and (b) this information is provided
+              solely to help you understand the nature of our work and who we
+              are.
+            </p>
+          </div>
+          <div class="cookie-notice">
+            🍪 &nbsp;By continuing to use this site, you also consent to the use
+            of cookies on your device in accordance with our
+            <a onclick="showPolicy('cookie')">Cookie Policy</a>.
+          </div>
+          <div class="modal-links">
+            <a onclick="showPolicy('terms')">Terms of Use</a>
+            <a onclick="showPolicy('privacy')">Privacy Policy</a>
+            <a onclick="showPolicy('cookie')">Cookie Policy</a>
+          </div>
+          <div class="btn-row">
+            <button class="btn-accept" onclick="acceptSite()">
+              ✓ &nbsp;Accept &amp; Enter
+            </button>
+            <button
+              class="btn-decline"
+              onclick="window.location.href = 'https://www.google.com'"
+            >
+              Decline
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ POLICY PANELS ══ -->
+    <div class="policy-panel" id="terms-panel">
+      <div class="policy-content">
+        <h2>Terms of Use</h2>
+        <div class="policy-divider"></div>
+        <p>By accessing this website you agree to these Terms of Use.</p>
+        <h3>1. Informational Purpose Only</h3>
+        <p>
+          All content is for general information only. Nothing herein
+          constitutes legal advice or creates an attorney-client relationship.
+        </p>
+        <h3>2. No Solicitation</h3>
+        <p>
+          Consistent with Bar Council of India Rules, this website is not
+          intended to solicit work or advertise the firm's services.
+        </p>
+        <h3>3. Accuracy</h3>
+        <p>
+          We endeavour to keep information accurate but make no warranties
+          regarding completeness or currency. Laws change frequently.
+        </p>
+        <h3>4. Intellectual Property</h3>
+        <p>
+          All content, trademarks, and materials are the exclusive property of
+          the firm and may not be reproduced without written permission.
+        </p>
+        <h3>5. Limitation of Liability</h3>
+        <p>
+          The firm shall not be liable for any loss arising from reliance on
+          information published on this website.
+        </p>
+        <h3>6. Governing Law</h3>
+        <p>
+          These terms are governed by the laws of India. Disputes are subject to
+          the exclusive jurisdiction of competent Indian courts.
+        </p>
+        <h3>7. Amendments</h3>
+        <p>
+          We may modify these Terms at any time. Continued use constitutes
+          acceptance of any revisions.
+        </p>
+        <button class="btn-back" onclick="closePolicy('terms')">← Back</button>
+      </div>
+    </div>
+    <div class="policy-panel" id="privacy-panel">
+      <div class="policy-content">
+        <h2>Privacy Policy</h2>
+        <div class="policy-divider"></div>
+        <p>We are committed to protecting your privacy.</p>
+        <h3>1. Information Collected Automatically</h3>
+        <p>
+          We may collect non-personally identifiable information including
+          browser type, pages visited, referring source, and device type.
+        </p>
+        <h3>2. Information You Provide</h3>
+        <p>
+          If you contact us or submit a form, we collect only information you
+          choose to share and use it solely to respond to your query.
+        </p>
+        <h3>3. Use of Information</h3>
+        <p>
+          Information is used only to improve the website and respond to
+          inquiries. We do not sell or share personal data with third parties.
+        </p>
+        <h3>4. Data Security</h3>
+        <p>
+          We implement reasonable measures to safeguard information, though no
+          internet transmission is entirely secure.
+        </p>
+        <h3>5. Your Rights</h3>
+        <p>
+          You may request access, correction, or deletion of any personal data
+          we hold by contacting us directly.
+        </p>
+        <h3>6. Changes</h3>
+        <p>
+          This policy may be updated from time to time with a revised effective
+          date posted here.
+        </p>
+        <button class="btn-back" onclick="closePolicy('privacy')">
+          ← Back
+        </button>
+      </div>
+    </div>
+    <div class="policy-panel" id="cookie-panel">
+      <div class="policy-content">
+        <h2>Cookie Policy</h2>
+        <div class="policy-divider"></div>
+        <p>This website uses cookies to enhance your browsing experience.</p>
+        <h3>What Are Cookies?</h3>
+        <p>
+          Small text files stored on your device that help the website function
+          and understand usage patterns.
+        </p>
+        <h3>Types We Use</h3>
+        <ul>
+          <li>
+            <strong class="moved-inline-style-002">Essential:</strong> Required for
+            basic functionality.
+          </li>
+          <li>
+            <strong class="moved-inline-style-003">Analytics:</strong> Anonymised
+            data on how visitors use the site.
+          </li>
+          <li>
+            <strong class="moved-inline-style-004">Preference:</strong> Remember
+            your settings across visits.
+          </li>
+        </ul>
+        <h3>Managing Cookies</h3>
+        <p>
+          Control cookies via your browser settings, though this may affect site
+          functionality.
+        </p>
+        <h3>Consent</h3>
+        <p>
+          By clicking 'Accept' on the disclaimer you consent to our use of
+          cookies. Withdraw consent anytime via browser settings.
+        </p>
+        <button class="btn-back" onclick="closePolicy('cookie')">← Back</button>
+      </div>
+    </div>
+
+    <!-- ══ SITE ══ -->
+    <div id="site-wrapper">
+      <nav class="site-nav">
+        <div class="nav-brand" onclick="showPage('home')">
+          Law Chambers of Gaurav Gupta
+        </div>
+        <div class="nav-links">
+          <div class="nav-dropdown" id="practice-dropdown">
+            <a onclick="toggleDropdown(event)">Practice Areas ▾</a>
+            <div class="nav-dropdown-menu" id="practice-menu">
+              <a
+                onclick="
+                  showPage('litigation');
+                  closeDropdown();
+                "
+                >Litigation</a
+              >
+              <a
+                onclick="
+                  showPage('tax');
+                  closeDropdown();
+                "
+                >Tax Laws</a
+              >
+              <a
+                onclick="
+                  showPage('ip');
+                  closeDropdown();
+                "
+                >Intellectual Property</a
+              >
+            </div>
+          </div>
+          <a id="nav-team" onclick="showPage('team')">Our Team</a>
+          <a id="nav-insights" onclick="showPage('insights')">Insights</a>
+          <a id="nav-join" onclick="showPage('join')">Join the Chamber</a>
+          <a id="nav-contact" onclick="showPage('contact')">Contact</a>
+          <a
+            class="nav-team-btn"
+            href="cms/team.html"
+            target="_blank"
+            title="Team member login — timesheet &amp; expense portal"
+            ><span class="btn-dot"></span>Team Login</a
+          >
+        </div>
+      </nav>
+
+      <!-- ═══ HOME ═══ -->
+      <div class="page active" id="page-home">
+        <div class="home-hero">
+          <div class="home-hero-eyebrow">
+            Advocates &amp; Legal Consultants &nbsp;·&nbsp; Delhi
+          </div>
+          <h1>Law Chambers of<br /><em>Gaurav Gupta</em></h1>
+          <p class="home-hero-sub">
+            A trusted legal practice delivering principled counsel in indirect
+            taxation, GST, litigation, and intellectual property — before the
+            Delhi High Court, Tax Tribunals, and beyond.
+          </p>
+          <div class="home-hero-line"></div>
+        </div>
+        <div class="practice-strip">
+          <div class="practice-item" onclick="showPage('litigation')">
+            <div class="pi-icon">⚖</div>
+            <h4>Litigation</h4>
+            <p>Civil, commercial &amp; constitutional</p>
+          </div>
+          <div class="practice-item" onclick="showPage('tax')">
+            <div class="pi-icon">📋</div>
+            <h4>Tax Laws</h4>
+            <p>Direct, indirect &amp; international</p>
+          </div>
+          <div class="practice-item" onclick="showPage('ip')">
+            <div class="pi-icon">🔏</div>
+            <h4>Intellectual Property</h4>
+            <p>Patents, trademarks &amp; copyright</p>
+          </div>
+          <div class="practice-item" onclick="showPage('team')">
+            <div class="pi-icon">🏛</div>
+            <h4>Our Team</h4>
+            <p>Senior advocates &amp; specialists</p>
+          </div>
+        </div>
+        <div class="home-stats-wrap">
+          <div class="stat-row">
+            <div class="stat-item">
+              <div class="stat-num">18+</div>
+              <div class="stat-label">Years of Experience</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num">600+</div>
+              <div class="stat-label">Seminars Addressed</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num">10+</div>
+              <div class="stat-label">Books Authored</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num">3</div>
+              <div class="stat-label">Practice Areas</div>
+            </div>
+          </div>
+        </div>
+        <div
+         
+         class="moved-inline-style-005">
+          <div class="two-col moved-inline-style-006">
+            <div>
+              <div
+               
+               class="moved-inline-style-007">
+                Law Chambers of Gaurav Gupta
+              </div>
+              <div
+               
+               class="moved-inline-style-008">
+                UGF, B-375, Lok Vihar, Pitampura<br />
+                Delhi – 110034<br />
+                <a
+                  href="https://maps.app.goo.gl/zjtmS3GwV9vvtJNp8"
+                  target="_blank"
+                 
+                   class="moved-inline-style-009">📍 View on Google Maps</a
+                >
+              </div>
+            </div>
+            <div>
+              <div
+               
+               class="moved-inline-style-010">
+                Contact
+              </div>
+              <div
+               
+               class="moved-inline-style-011">
+                📞
+                <a
+                  href="tel:+919811013940"
+                 
+                   class="moved-inline-style-012">+91 98110 13940</a
+                ><br />
+                📞
+                <a
+                  href="tel:01179681082"
+                 
+                   class="moved-inline-style-013">011 – 7968 1082</a
+                ><br />
+                ✉
+                <a
+                  href="/cdn-cgi/l/email-protection#c1a6a6b4b1b5a0efa0a5b781a6aca0a8adefa2aeac"
+                 
+                   class="moved-inline-style-014"><span
+                    class="__cf_email__"
+                    data-cfemail="bfd8d8cacfcbde91dedbc9ffd8d2ded6d391dcd0d2"
+                    >[email&#160;protected]</span
+                  ></a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+        <footer class="site-footer">
+          <span>© 2026 Law Chambers of Gaurav Gupta. All rights reserved.</span>
+          <div class="footer-links">
+            <a onclick="showPolicy('terms')">Terms of Use</a>
+            <a onclick="showPolicy('privacy')">Privacy Policy</a>
+            <a onclick="showPolicy('cookie')">Cookie Policy</a>
+          </div>
+        </footer>
+      </div>
+
+      <!-- ═══ LITIGATION ═══ -->
+      <div class="page" id="page-litigation">
+        <div class="page-hero">
+          <div class="page-hero-eyebrow">Practice Area</div>
+          <h1><em>Litigation</em></h1>
+          <p>
+            Principled advocacy before the Delhi High Court, CESTAT, GST
+            Appellate Authorities, and other courts and tribunals across India.
+          </p>
+        </div>
+        <div class="page-content">
+          <div class="two-col">
+            <div>
+              <div class="section-label">Overview</div>
+              <div class="section-title">
+                Advocacy Grounded in <em>Precision</em>
+              </div>
+              <div class="gold-line"></div>
+              <p class="prose">
+                Our litigation practice is built on rigorous preparation, deep
+                doctrinal knowledge, and a commitment to principled argument. We
+                represent clients across the full spectrum of civil and
+                commercial disputes, appearing before District Courts, High
+                Courts, and the Supreme Court of India.
+              </p>
+              <p class="prose">
+                We understand that litigation is rarely a first resort. When it
+                becomes necessary, we pursue it with discipline and strategic
+                clarity — always keeping the client's ultimate objectives at the
+                fore.
+              </p>
+            </div>
+            <div>
+              <div class="highlight-block">
+                <h3>Our Approach</h3>
+                <p>
+                  Every matter begins with a thorough assessment of the legal
+                  and factual landscape. We identify strengths and
+                  vulnerabilities early, develop a cohesive case theory, and
+                  calibrate our advocacy to the specific forum and adjudicator.
+                </p>
+              </div>
+              <div class="highlight-block">
+                <h3>Client Communication</h3>
+                <p>
+                  We maintain transparent, regular communication throughout the
+                  lifecycle of a dispute. Clients receive frank assessments of
+                  risk and outcome — not reassurances that obscure difficult
+                  realities.
+                </p>
+              </div>
+            </div>
+          </div>
+          <hr class="section-divider" />
+          <div class="section-label">Areas of Practice</div>
+          <div class="section-title">What We <em>Handle</em></div>
+          <div class="gold-line"></div>
+          <div class="three-col">
+            <div class="card">
+              <div class="card-icon">⚖</div>
+              <h4>Civil Litigation</h4>
+              <p>
+                Property disputes, contractual claims, injunctions, declaratory
+                suits, and recovery matters before civil courts at all levels.
+              </p>
+            </div>
+            <div class="card">
+              <div class="card-icon">🏢</div>
+              <h4>Commercial Disputes</h4>
+              <p>
+                Shareholder and partnership disputes, breach of commercial
+                contracts, enforcement of business agreements, and corporate
+                conflicts.
+              </p>
+            </div>
+            <div class="card">
+              <div class="card-icon">🏛</div>
+              <h4>Constitutional Matters</h4>
+              <p>
+                Writ petitions, PIL, fundamental rights matters, and challenges
+                to legislative and executive action.
+              </p>
+            </div>
+            <div class="card">
+              <div class="card-icon">👔</div>
+              <h4>Employment Disputes</h4>
+              <p>
+                Wrongful termination, service matters, industrial disputes, and
+                employment claims before labour courts and High Courts.
+              </p>
+            </div>
+            <div class="card">
+              <div class="card-icon">🏦</div>
+              <h4>Banking &amp; Recovery</h4>
+              <p>
+                DRT and DRAT proceedings, insolvency matters under the IBC, and
+                debt recovery litigation for financial institutions.
+              </p>
+            </div>
+            <div class="card">
+              <div class="card-icon">👪</div>
+              <h4>Family &amp; Succession</h4>
+              <p>
+                Matrimonial proceedings, guardianship, testamentary matters, and
+                succession disputes including will challenges.
+              </p>
+            </div>
+          </div>
+          <hr class="section-divider" />
+          <div class="section-label">Our Process</div>
+          <div class="section-title">How We <em>Work</em></div>
+          <div class="gold-line"></div>
+          <ul class="num-list">
+            <li>
+              <div>
+                <h5>Initial Case Assessment</h5>
+                <p>
+                  Detailed review of facts, documents, and legal merits to
+                  provide a candid evaluation of the dispute and its prospects.
+                </p>
+              </div>
+            </li>
+            <li>
+              <div>
+                <h5>Strategy Development</h5>
+                <p>
+                  Formulation of a coherent case theory, identification of key
+                  legal arguments, and assessment of the most suitable forum.
+                </p>
+              </div>
+            </li>
+            <li>
+              <div>
+                <h5>Pleading &amp; Documentation</h5>
+                <p>
+                  Drafting of precise pleadings, affidavits, and supporting
+                  documents tailored to the specific cause of action.
+                </p>
+              </div>
+            </li>
+            <li>
+              <div>
+                <h5>Court Appearances &amp; Advocacy</h5>
+                <p>
+                  Skilled oral and written submissions before courts and
+                  tribunals, with consistent client updates at each procedural
+                  stage.
+                </p>
+              </div>
+            </li>
+            <li>
+              <div>
+                <h5>Execution &amp; Enforcement</h5>
+                <p>
+                  Assistance with enforcement of decrees and orders to ensure
+                  legal victories translate into tangible outcomes.
+                </p>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <footer class="site-footer">
+          <span>© 2026 Law Chambers of Gaurav Gupta</span>
+          <div class="footer-links">
+            <a onclick="showPage('home')">Home</a
+            ><a onclick="showPage('insights')">Insights</a
+            ><a onclick="showPolicy('terms')">Terms of Use</a>
+          </div>
+        </footer>
+      </div>
+
+      <!-- ═══ TAX LAWS ═══ -->
+      <div class="page" id="page-tax">
+        <div class="page-hero">
+          <div class="page-hero-eyebrow">Practice Area</div>
+          <h1><em>Tax Laws</em></h1>
+          <p>
+            Comprehensive counsel on India's evolving tax landscape — advisory,
+            compliance, and dispute resolution.
+          </p>
+        </div>
+        <div class="page-content">
+          <div class="two-col">
+            <div>
+              <div class="section-label">Overview</div>
+              <div class="section-title">
+                Navigating <em>Tax Complexity</em>
+              </div>
+              <div class="gold-line"></div>
+              <p class="prose">
+                India's tax regime is among the most intricate in the world,
+                encompassing direct taxes, GST, customs, and an expanding
+                framework of international tax obligations. Our tax practice
+                advises individuals, businesses, and institutions across the
+                full spectrum of tax matters.
+              </p>
+              <p class="prose">
+                We combine technical depth with pragmatic counsel — helping
+                clients understand their obligations, optimise their positions
+                within the law, and defend their interests when disputes arise
+                with revenue authorities.
+              </p>
+            </div>
+            <div>
+              <div class="highlight-block">
+                <h3>Transactional Tax</h3>
+                <p>
+                  We work alongside transactional teams to structure deals in a
+                  tax-efficient manner, covering mergers, acquisitions,
+                  restructurings, and cross-border investments into and from
+                  India.
+                </p>
+              </div>
+              <div class="highlight-block">
+                <h3>Dispute Resolution</h3>
+                <p>
+                  Our team represents taxpayers before the Income Tax Appellate
+                  Tribunal, High Courts, and the Supreme Court, as well as
+                  before GST authorities and appellate bodies.
+                </p>
+              </div>
+            </div>
+          </div>
+          <hr class="section-divider" />
+          <div class="section-label">Areas of Practice</div>
+          <div class="section-title">Our Tax <em>Capabilities</em></div>
+          <div class="gold-line"></div>
+          <div class="three-col">
+            <div class="card">
+              <div class="card-icon">📊</div>
+              <h4>Direct Taxation</h4>
+              <p>
+                Income tax advisory and compliance, tax planning for individuals
+                and corporates, and representation in scrutiny assessments and
+                appeals.
+              </p>
+            </div>
+            <div class="card">
+              <div class="card-icon">🧾</div>
+              <h4>GST &amp; Indirect Tax</h4>
+              <p>
+                GST advisory, classification and valuation disputes, input tax
+                credit matters, and representation before GST authorities and
+                tribunals.
+              </p>
+            </div>
+            <div class="card">
+              <div class="card-icon">🌐</div>
+              <h4>International Tax</h4>
+              <p>
+                Transfer pricing, DTAA analysis, FEMA compliance, withholding
+                tax, and advice on cross-border holding structures.
+              </p>
+            </div>
+            <div class="card">
+              <div class="card-icon">🏗</div>
+              <h4>Tax Structuring</h4>
+              <p>
+                Structuring of M&amp;A transactions, business reorganisations,
+                and investment vehicles with a focus on tax efficiency.
+              </p>
+            </div>
+            <div class="card">
+              <div class="card-icon">🔍</div>
+              <h4>Audits &amp; Assessments</h4>
+              <p>
+                Representation during income tax audits, scrutiny assessments,
+                survey proceedings, and search and seizure operations.
+              </p>
+            </div>
+            <div class="card">
+              <div class="card-icon">🏛</div>
+              <h4>Appellate Proceedings</h4>
+              <p>
+                Filing and arguing appeals before CIT(A), ITAT, High Courts, and
+                the Supreme Court on legal and factual grounds.
+              </p>
+            </div>
+          </div>
+          <hr class="section-divider" />
+          <div class="section-label">Key Legislation</div>
+          <div class="section-title">Statutes We <em>Navigate</em></div>
+          <div class="gold-line"></div>
+          <div class="four-col">
+            <div class="card moved-inline-style-015">
+              <h4 class="moved-inline-style-016">Income Tax Act, 1961</h4>
+              <p class="moved-inline-style-017">
+                Direct taxation of individuals, HUFs, companies, and other
+                entities.
+              </p>
+            </div>
+            <div class="card moved-inline-style-018">
+              <h4 class="moved-inline-style-019">CGST / IGST Acts, 2017</h4>
+              <p class="moved-inline-style-020">
+                GST framework governing supply of goods and services across
+                India.
+              </p>
+            </div>
+            <div class="card moved-inline-style-021">
+              <h4 class="moved-inline-style-022">Customs Act, 1962</h4>
+              <p class="moved-inline-style-023">
+                Import/export duties, classification, valuation, and drawback
+                claims.
+              </p>
+            </div>
+            <div class="card moved-inline-style-024">
+              <h4 class="moved-inline-style-025">FEMA, 1999</h4>
+              <p class="moved-inline-style-026">
+                Foreign exchange management and cross-border transaction
+                compliance.
+              </p>
+            </div>
+          </div>
+        </div>
+        <footer class="site-footer">
+          <span>© 2026 Law Chambers of Gaurav Gupta</span>
+          <div class="footer-links">
+            <a onclick="showPage('home')">Home</a
+            ><a onclick="showPage('insights')">Insights</a
+            ><a onclick="showPolicy('terms')">Terms of Use</a>
+          </div>
+        </footer>
+      </div>
+
+      <!-- ═══ INTELLECTUAL PROPERTY ═══ -->
+      <div class="page" id="page-ip">
+        <div class="page-hero">
+          <div class="page-hero-eyebrow">Practice Area</div>
+          <h1>Intellectual <em>Property</em></h1>
+          <p>
+            Protecting innovation, creativity, and identity through robust legal
+            strategy across all IP domains.
+          </p>
+        </div>
+        <div class="page-content">
+          <div class="two-col">
+            <div>
+              <div class="section-label">Overview</div>
+              <div class="section-title">
+                Defending <em>Creative &amp; Commercial</em> Assets
+              </div>
+              <div class="gold-line"></div>
+              <p class="prose">
+                Intellectual property is often the most valuable asset a
+                business or individual holds. Our IP practice provides
+                comprehensive counsel on the acquisition, protection, licensing,
+                and enforcement of all categories of intellectual property under
+                Indian law.
+              </p>
+              <p class="prose">
+                Whether you are a startup protecting your first trademark, a
+                pharmaceutical company defending a patent, or a creator
+                asserting copyright, we bring focused expertise and strategic
+                foresight to each engagement.
+              </p>
+            </div>
+            <div>
+              <div class="highlight-block">
+                <h3>Registration &amp; Prosecution</h3>
+                <p>
+                  We assist with preparation and filing of trademark, patent,
+                  design, and copyright applications, and manage prosecution
+                  through to grant or registration.
+                </p>
+              </div>
+              <div class="highlight-block">
+                <h3>Enforcement &amp; Litigation</h3>
+                <p>
+                  We pursue infringers through civil suits, Anton Piller orders,
+                  injunctions, and criminal complaints, and defend against
+                  infringement allegations and oppositions.
+                </p>
+              </div>
+            </div>
+          </div>
+          <hr class="section-divider" />
+          <div class="section-label">IP Domains</div>
+          <div class="section-title">Our Areas of <em>Expertise</em></div>
+          <div class="gold-line"></div>
+          <div class="three-col">
+            <div class="card">
+              <div class="card-icon">💡</div>
+              <h4>Patents</h4>
+              <p>
+                Filing and prosecution, patentability opinions,
+                freedom-to-operate analysis, licensing, and patent litigation
+                including Section 3(d) matters.
+              </p>
+            </div>
+            <div class="card">
+              <div class="card-icon">™</div>
+              <h4>Trademarks</h4>
+              <p>
+                Clearance searches, registration, opposition, cancellation,
+                enforcement, and domain name disputes under UDRP and .IN Policy.
+              </p>
+            </div>
+            <div class="card">
+              <div class="card-icon">©</div>
+              <h4>Copyright</h4>
+              <p>
+                Advisory on ownership, assignment, and licensing of creative
+                works. Enforcement against digital piracy and unauthorised
+                reproduction.
+              </p>
+            </div>
+            <div class="card">
+              <div class="card-icon">🎨</div>
+              <h4>Industrial Designs</h4>
+              <p>
+                Registration and protection of product aesthetics. Opposition
+                and invalidation proceedings before the Design Office.
+              </p>
+            </div>
+            <div class="card">
+              <div class="card-icon">🤫</div>
+              <h4>Trade Secrets</h4>
+              <p>
+                Confidentiality agreements, non-compete clauses, and civil
+                remedies for misappropriation of confidential business
+                information.
+              </p>
+            </div>
+            <div class="card">
+              <div class="card-icon">📝</div>
+              <h4>IP Licensing</h4>
+              <p>
+                Technology transfer agreements, licence agreements, co-existence
+                agreements, and IP warranties in M&amp;A transactions.
+              </p>
+            </div>
+          </div>
+        </div>
+        <footer class="site-footer">
+          <span>© 2026 Law Chambers of Gaurav Gupta</span>
+          <div class="footer-links">
+            <a onclick="showPage('home')">Home</a
+            ><a onclick="showPage('insights')">Insights</a
+            ><a onclick="showPolicy('terms')">Terms of Use</a>
+          </div>
+        </footer>
+      </div>
+
+      <!-- ═══ OUR TEAM ═══ -->
+      <div class="page" id="page-team">
+        <div class="page-hero">
+          <div class="page-hero-eyebrow">The Chambers</div>
+          <h1>Our <em>Team</em></h1>
+          <p>
+            Led by Adv. (Dr.) Gaurav Gupta, the chambers brings together
+            advocates and qualified professionals with deep expertise in
+            litigation, indirect taxation, and GST.
+          </p>
+        </div>
+        <div class="page-content">
+          <!-- LEAD COUNSEL -->
+          <div class="section-label">Lead Counsel</div>
+          <div class="section-title">Adv. (Dr.) Gaurav <em>Gupta</em></div>
+          <div class="gold-line"></div>
+
+          <div class="two-col moved-inline-style-027">
+            <div>
+              <!-- Credential badges -->
+              <div
+               
+               class="moved-inline-style-028">
+                <span
+                  class="team-tag moved-inline-style-029"
+                 
+                  >B.Com (Hons.) — SRCC, Delhi University</span
+                >
+                <span
+                  class="team-tag moved-inline-style-030"
+                 
+                  >F.C.A. — Fellow, ICAI</span
+                >
+                <span
+                  class="team-tag moved-inline-style-031"
+                 
+                  >LL.M. — OP Jindal Global University</span
+                >
+                <span
+                  class="team-tag moved-inline-style-032"
+                 
+                  >ISA — ICAI</span
+                >
+                <span
+                  class="team-tag moved-inline-style-033"
+                 
+                  >Doctorate in Taxation — Univ. of France</span
+                >
+              </div>
+
+              <p class="prose">
+                Adv. (Dr.) Gaurav Gupta is a graduate of Sri Ram College of
+                Commerce, Delhi University and a Law Graduate from Delhi
+                University. He is a Fellow Member of the Institute of Chartered
+                Accountants of India and holds a Master of Laws (LL.M.) from OP
+                Jindal Global University (2021). He has also completed the ISA
+                post-qualification course of ICAI and obtained a Doctorate in
+                Taxation from Ecole Supérieure Robert de Sorbon, University of
+                France.
+              </p>
+
+              <p class="prose">
+                He practises as an Advocate before the Delhi High Court, Tax
+                Tribunals, and other Courts. With over 18 years of experience in
+                indirect taxation, he has been extensively involved in
+                consulting and litigation for assessees ranging from
+                multinational corporations to domestic companies across sectors
+                including Infrastructure, Power, Education, Medical,
+                Telecommunications, Broadcasting, IT, FMCG, and Financial
+                Services.
+              </p>
+
+              <p class="prose">
+                He specialises in enforcements, audits, and litigation in
+                Indirect Taxes in India. He has served as Head — Taxation of a
+                listed group and has worked with Tier 1 consulting firms in the
+                indirect tax space, advising Fortune 500 companies. He is also
+                the founder of the online GST resource
+                <strong
+                   class="moved-inline-style-034">www.gstindiaguide.com</strong
+                >.
+              </p>
+            </div>
+
+            <div>
+              <div class="highlight-block">
+                <h3>Publications &amp; Authorship</h3>
+                <p>
+                  Adv. Gupta is a prolific legal author. His published works on
+                  GST include:
+                  <em>Comprehensive Analysis of GST on Services</em>;
+                  <em>Goods and Services Tax — Law &amp; Practice</em>;
+                  <em>Handbook on GST</em>;
+                  <em>GST Handguide for Practitioners</em>; <em>GST Manual</em>;
+                  <em>GST Referencer and Manual</em> (co-author); and
+                  <em>Audit and Annual Returns in GST</em> (co-author). He has
+                  also authored <em>Service Tax — Law &amp; Practice</em> and
+                  <em>Service Tax Ready Reckoner</em>, and has contributed to
+                  numerous ICAI Indirect Tax Committee publications.
+                </p>
+              </div>
+              <div class="highlight-block">
+                <h3>Professional Positions &amp; Recognition</h3>
+                <p>
+                  Vice President, Sales Tax Bar Association, Delhi (2023–24).
+                  Co-Chairman, Indirect Tax Committee, PHD Chamber of Commerce
+                  (2019–20). Special Invitee, ICAI Indirect Tax Committee
+                  (multiple years: 2012, 2014, 2015, 2017–2019, 2022–23).
+                  Member, Indirect Tax (GST) Representation Committee, All India
+                  Federation of Tax Practitioners (2022). Co-opted Member,
+                  Strategy Perspective Planning &amp; Monitoring Committee, ICAI
+                  (2021–22). Founder Member and Executive Member, Society for
+                  Tax Analysis and Research (STAR). Faculty on GST and Indirect
+                  Tax for ICAI and GST Commissionerate. Addressed over 600
+                  seminars on Indirect Taxes across professional forums
+                  including PHD Chamber of Commerce, ICAI, ICSI, and Sales Tax
+                  Bar Association.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <hr class="section-divider" />
+
+          <!-- THE TEAM -->
+          <div class="section-label">Our Team</div>
+          <div class="section-title">
+            Advocates &amp; <em>Qualified Professionals</em>
+          </div>
+          <div class="gold-line"></div>
+
+          <p class="prose moved-inline-style-035">
+            The chambers comprises a team of advocates and other qualified and
+            semi-qualified personnel — including Chartered Accountants, law
+            graduates, and tax professionals — each bringing hands-on experience
+            in litigation and tax issue resolution. Working under the close
+            guidance of the Lead Counsel, the team is equipped to handle matters
+            across all stages: from advisory and compliance to assessments,
+            appeals, and High Court litigation. The collaborative structure of
+            the chambers ensures that every client matter benefits from both
+            specialist depth and broad institutional knowledge.
+          </p>
+
+          <div class="three-col">
+            <div class="card">
+              <div class="card-icon">⚖</div>
+              <h4>Advocates</h4>
+              <p>
+                Enrolled advocates with experience in appearance work before the
+                Delhi High Court, CESTAT, ITAT, GST Appellate Authorities, and
+                other courts and tribunals. Skilled in drafting pleadings,
+                replies, and written submissions.
+              </p>
+            </div>
+            <div class="card">
+              <div class="card-icon">📊</div>
+              <h4>Chartered Accountants &amp; Tax Professionals</h4>
+              <p>
+                Qualified and semi-qualified CA professionals supporting tax
+                advisory, audit representation, computation of demands,
+                reconciliation, and preparation of submissions in assessment and
+                appellate proceedings.
+              </p>
+            </div>
+            <div class="card">
+              <div class="card-icon">📋</div>
+              <h4>Legal &amp; Compliance Support</h4>
+              <p>
+                Law graduates and trained para-legal staff providing research,
+                documentation, case file management, and compliance support —
+                ensuring timely and thorough handling of each matter.
+              </p>
+            </div>
+          </div>
+
+          <hr class="section-divider" />
+
+          <div class="two-col">
+            <div>
+              <div class="section-label">Our Culture</div>
+              <div class="section-title">How We <em>Work</em></div>
+              <div class="gold-line"></div>
+              <p class="prose">
+                The chambers operates as a close-knit professional unit where
+                each matter is handled with personal attention from the Lead
+                Counsel. We believe that quality of advice is inseparable from
+                depth of knowledge, and that clients are best served by a team
+                that understands both the law and the practical commercial
+                realities of the disputes they face.
+              </p>
+              <p class="prose">
+                Juniors and support professionals are mentored directly by Adv.
+                Gupta, ensuring that the high standards he has brought to his
+                practice — in research, in drafting, and in advocacy — are
+                embedded across the chambers.
+              </p>
+            </div>
+            <div>
+              <div
+                class="stat-row moved-inline-style-036"
+               
+              >
+                <div class="stat-item">
+                  <div class="stat-num">18+</div>
+                  <div class="stat-label">Years in Practice</div>
+                </div>
+                <div class="stat-item">
+                  <div class="stat-num">600+</div>
+                  <div class="stat-label">Seminars Addressed</div>
+                </div>
+                <div
+                  class="stat-item moved-inline-style-037"
+                 
+                >
+                  <div class="stat-num">10+</div>
+                  <div class="stat-label">Books Authored</div>
+                </div>
+                <div
+                  class="stat-item moved-inline-style-038"
+                 
+                >
+                  <div class="stat-num">3</div>
+                  <div class="stat-label">Practice Areas</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <footer class="site-footer">
+          <span>© 2026 Law Chambers of Gaurav Gupta</span>
+          <div class="footer-links">
+            <a onclick="showPage('home')">Home</a
+            ><a onclick="showPage('join')">Join the Chamber</a
+            ><a onclick="showPolicy('terms')">Terms of Use</a
+            ><a
+              href="cms/team.html"
+              target="_blank"
+             
+               class="moved-inline-style-039">Team Portal</a
+            >
+          </div>
+        </footer>
+      </div>
+
+      <!-- ═══ INSIGHTS ═══ -->
+      <div class="page" id="page-insights">
+        <div class="page-hero">
+          <div class="page-hero-eyebrow">Knowledge &amp; Commentary</div>
+          <h1>Legal <em>Insights</em></h1>
+          <p>
+            Analysis, commentary, and updates from our advocates on significant
+            legal developments in India.
+          </p>
+        </div>
+        <div class="page-content">
+          <div class="section-label">Featured Articles</div>
+          <div class="section-title">Recent <em>Publications</em></div>
+          <div class="gold-line"></div>
+
+          <!-- STATIC BUILT-IN ARTICLES -->
+          <div class="three-col" id="static-insights-grid">
+            <div class="insight-card" onclick="showPage('article-revision')">
+              <div class="insight-meta">
+                <div class="tag">Litigation</div>
+                <h4>
+                  Limitations on Revisional Jurisdiction: A Re-examination of
+                  High Court Powers under the CPC
+                </h4>
+              </div>
+              <p>
+                The Supreme Court's recent pronouncements have significantly
+                redrawn the contours of revisional jurisdiction under Section
+                115 CPC.
+              </p>
+              <div class="insight-footer">
+                <span class="date">January 2026</span
+                ><span class="read-more">Read More →</span>
+              </div>
+            </div>
+            <div class="insight-card" onclick="showPage('article-gaar')">
+              <div class="insight-meta">
+                <div class="tag">Tax Laws</div>
+                <h4>
+                  GAAR Applicability and the Substance-Over-Form Doctrine in
+                  Indian Tax Law
+                </h4>
+              </div>
+              <p>
+                An analysis of how the General Anti-Avoidance Rules have been
+                applied by the ITAT and the principles courts use to distinguish
+                legitimate planning from impermissible avoidance.
+              </p>
+              <div class="insight-footer">
+                <span class="date">December 2025</span
+                ><span class="read-more">Read More →</span>
+              </div>
+            </div>
+            <div class="insight-card" onclick="showPage('article-patents')">
+              <div class="insight-meta">
+                <div class="tag">Intellectual Property</div>
+                <h4>
+                  The 'Evergreening' Debate: Section 3(d) of the Patents Act and
+                  Pharmaceutical Innovation
+                </h4>
+              </div>
+              <p>
+                A critical examination of Section 3(d)'s role in balancing
+                pharmaceutical innovation incentives against access to medicine.
+              </p>
+              <div class="insight-footer">
+                <span class="date">November 2025</span
+                ><span class="read-more">Read More →</span>
+              </div>
+            </div>
+            <div
+              class="insight-card"
+              onclick="showPage('article-commercial-courts')"
+            >
+              <div class="insight-meta">
+                <div class="tag">Litigation</div>
+                <h4>
+                  The Commercial Courts Act: Assessing Five Years of Expedited
+                  Dispute Resolution
+                </h4>
+              </div>
+              <p>
+                A data-driven review of the Commercial Courts Act's
+                effectiveness in reducing pendency in high-value commercial
+                disputes across India.
+              </p>
+              <div class="insight-footer">
+                <span class="date">October 2025</span
+                ><span class="read-more">Read More →</span>
+              </div>
+            </div>
+            <div class="insight-card" onclick="showPage('article-pillar2')">
+              <div class="insight-meta">
+                <div class="tag">Tax Laws</div>
+                <h4>
+                  Pillar Two and India: Implications of the Global Minimum Tax
+                  for Multinational Enterprises
+                </h4>
+              </div>
+              <p>
+                As the OECD's Pillar Two framework edges toward domestic
+                implementation, what does the 15% global minimum tax mean for
+                Indian multinationals?
+              </p>
+              <div class="insight-footer">
+                <span class="date">September 2025</span
+                ><span class="read-more">Read More →</span>
+              </div>
+            </div>
+            <div
+              class="insight-card"
+              onclick="showPage('article-ai-copyright')"
+            >
+              <div class="insight-meta">
+                <div class="tag">Intellectual Property</div>
+                <h4>
+                  AI-Generated Works and Copyright Authorship: India's Legal
+                  Framework at a Crossroads
+                </h4>
+              </div>
+              <p>
+                With generative AI reshaping creative industries, India's
+                current copyright framework struggles to address questions of
+                authorship, ownership, and infringement.
+              </p>
+              <div class="insight-footer">
+                <span class="date">August 2025</span
+                ><span class="read-more">Read More →</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- UPLOADED ARTICLES (dynamic) -->
+          <div class="moved-inline-style-040">
+            <div class="section-label moved-inline-style-041">
+              Uploaded Publications
+            </div>
+            <div class="gold-line moved-inline-style-042"></div>
+            <div class="three-col" id="dynamic-insights-grid">
+              <p
+               
+               class="moved-inline-style-043">
+                Loading...
+              </p>
+            </div>
+          </div>
+          <hr class="section-divider" />
+          <div class="section-label">Stay Informed</div>
+          <div class="section-title">
+            Subscribe to Our <em>Legal Updates</em>
+          </div>
+          <div class="gold-line"></div>
+          <p class="prose">
+            Our advocates periodically publish briefings on significant judicial
+            decisions, legislative changes, and regulatory developments.
+          </p>
+          <div class="moved-inline-style-044">
+            <div class="form-group">
+              <label>Full Name</label
+              ><input type="text" placeholder="Your full name" />
+            </div>
+            <div class="form-group">
+              <label>Email Address</label
+              ><input type="email" placeholder="your@email.com" />
+            </div>
+            <div class="form-group">
+              <label>Area of Interest</label
+              ><select>
+                <option>All Practice Areas</option>
+                <option>Litigation</option>
+                <option>Tax Laws</option>
+                <option>Intellectual Property</option>
+              </select>
+            </div>
+            <button class="btn-primary">Subscribe to Updates</button>
+          </div>
+        </div>
+        <footer class="site-footer">
+          <span>© 2026 Law Chambers of Gaurav Gupta</span>
+          <div class="footer-links">
+            <a onclick="showPage('home')">Home</a
+            ><a onclick="showPolicy('terms')">Terms of Use</a
+            ><a onclick="showPolicy('privacy')">Privacy Policy</a>
+          </div>
+        </footer>
+      </div>
+
+      <!-- ═══ JOIN THE CHAMBER ═══ -->
+      <div class="page" id="page-join">
+        <div class="page-hero">
+          <div class="page-hero-eyebrow">Careers &amp; Opportunities</div>
+          <h1>Join the <em>Chamber</em></h1>
+          <p>
+            We welcome applications from advocates who combine intellectual
+            rigour with a commitment to professional excellence.
+          </p>
+        </div>
+        <div class="page-content">
+          <div class="two-col">
+            <div>
+              <div class="section-label">Why Join Us</div>
+              <div class="section-title">A Place to <em>Grow</em></div>
+              <div class="gold-line"></div>
+              <p class="prose">
+                The chamber offers a demanding and deeply rewarding environment
+                for advocates at all stages of their careers. We handle complex,
+                high-stakes matters that present genuine intellectual challenges
+                — not rote or repetitive work.
+              </p>
+              <p class="prose">
+                Junior advocates work closely with senior partners from the
+                outset, gaining early exposure to court appearances, client
+                interaction, and cross-disciplinary matters spanning litigation,
+                tax, and IP.
+              </p>
+              <p class="prose">
+                We are a meritocracy. Advancement is based on the quality of
+                your work, your contribution to the team, and your growth as an
+                advocate — not seniority alone.
+              </p>
+            </div>
+            <div>
+              <div class="two-col moved-inline-style-045">
+                <div class="card moved-inline-style-046">
+                  <div class="card-icon">📚</div>
+                  <h4 class="moved-inline-style-047">Learning Culture</h4>
+                  <p class="moved-inline-style-048">
+                    Regular seminars, case discussions, and continuing legal
+                    education.
+                  </p>
+                </div>
+                <div class="card moved-inline-style-049">
+                  <div class="card-icon">⚖</div>
+                  <h4 class="moved-inline-style-050">Real Court Work</h4>
+                  <p class="moved-inline-style-051">
+                    Meaningful court appearances from the outset of your tenure.
+                  </p>
+                </div>
+                <div class="card moved-inline-style-052">
+                  <div class="card-icon">🤝</div>
+                  <h4 class="moved-inline-style-053">Mentorship</h4>
+                  <p class="moved-inline-style-054">
+                    Structured mentoring from senior advocates in your practice
+                    area.
+                  </p>
+                </div>
+                <div class="card moved-inline-style-055">
+                  <div class="card-icon">🌐</div>
+                  <h4 class="moved-inline-style-056">Diverse Practice</h4>
+                  <p class="moved-inline-style-057">
+                    Exposure across litigation, tax, and IP to build a versatile
+                    skill set.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <hr class="section-divider" />
+          <div class="section-label">Current Openings</div>
+          <div class="section-title">Who We're <em>Looking For</em></div>
+          <div class="gold-line"></div>
+          <ul class="num-list">
+            <li>
+              <div>
+                <h5>Junior Advocate — Litigation</h5>
+                <p>
+                  0–3 years post-enrolment. Strong research and drafting skills.
+                  Civil or commercial court experience preferred. Must be
+                  enrolled with a State Bar Council in India.
+                </p>
+              </div>
+            </li>
+            <li>
+              <div>
+                <h5>Associate — Taxation</h5>
+                <p>
+                  2–5 years in direct or indirect tax practice. Familiarity with
+                  ITAT proceedings and GST advisory. A CA background alongside
+                  legal qualification is an advantage.
+                </p>
+              </div>
+            </li>
+            <li>
+              <div>
+                <h5>Associate — Intellectual Property</h5>
+                <p>
+                  2–4 years in trademark, patent, or copyright practice.
+                  Experience with IP Office filings and enforcement. A technical
+                  background is desirable for patent work.
+                </p>
+              </div>
+            </li>
+            <li>
+              <div>
+                <h5>Intern / Law Clerk</h5>
+                <p>
+                  Final year LLB or LLM students. 4–8 week internship covering
+                  research, memo drafting, and court observation.
+                </p>
+              </div>
+            </li>
+          </ul>
+          <hr class="section-divider" />
+          <div class="section-label">Apply Now</div>
+          <div class="section-title">Submit Your <em>Application</em></div>
+          <div class="gold-line"></div>
+          <p class="prose moved-inline-style-058">
+            Complete the form below. Shortlisted candidates will be contacted
+            within three weeks. We regret we cannot respond to all applications
+            individually.
+          </p>
+          <div class="moved-inline-style-059">
+            <div class="form-row">
+              <div class="form-group">
+                <label>First Name</label
+                ><input type="text" placeholder="First name" />
+              </div>
+              <div class="form-group">
+                <label>Last Name</label
+                ><input type="text" placeholder="Last name" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Email Address</label
+                ><input type="email" placeholder="your@email.com" />
+              </div>
+              <div class="form-group">
+                <label>Phone Number</label
+                ><input type="tel" placeholder="+91 XXXXX XXXXX" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Position Applied For</label
+                ><select>
+                  <option>Select a position</option>
+                  <option>Junior Advocate — Litigation</option>
+                  <option>Associate — Taxation</option>
+                  <option>Associate — Intellectual Property</option>
+                  <option>Intern / Law Clerk</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Years of Experience</label
+                ><select>
+                  <option>Select</option>
+                  <option>Student / Intern</option>
+                  <option>Less than 1 year</option>
+                  <option>1–2 years</option>
+                  <option>2–4 years</option>
+                  <option>4–6 years</option>
+                  <option>6+ years</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Law School &amp; Qualification</label
+              ><input
+                type="text"
+                placeholder="e.g. NLS Bangalore, LLB (Hons), 2021"
+              />
+            </div>
+            <div class="form-group">
+              <label>Bar Council Enrolment Number (if applicable)</label
+              ><input
+                type="text"
+                placeholder="State Bar Council enrolment number"
+              />
+            </div>
+            <div class="form-group">
+              <label>Current or Most Recent Employer</label
+              ><input
+                type="text"
+                placeholder="Name of firm, court, or law school"
+              />
+            </div>
+            <div class="form-group">
+              <label>Statement of Interest</label
+              ><textarea
+                placeholder="Briefly describe your interest in joining the chamber, your experience to date, and what you hope to contribute. (300–500 words recommended)"
+              ></textarea>
+            </div>
+            <div
+             
+             class="moved-inline-style-060">
+              <button class="btn-primary">Submit Application</button>
+              <span
+                 class="moved-inline-style-061">We will acknowledge receipt within 5 working days.</span
+              >
+            </div>
+          </div>
+        </div>
+        <footer class="site-footer">
+          <span>© 2026 Law Chambers of Gaurav Gupta</span>
+          <div class="footer-links">
+            <a onclick="showPage('home')">Home</a
+            ><a onclick="showPolicy('terms')">Terms of Use</a
+            ><a onclick="showPolicy('privacy')">Privacy Policy</a>
+          </div>
+        </footer>
+      </div>
+
+      <!-- ═══════════════════════════════════════════
+       ARTICLE PAGES
+  ═══════════════════════════════════════════ -->
+
+      <!-- ARTICLE 1: REVISIONAL JURISDICTION -->
+      <div class="page" id="page-article-revision">
+        <div class="article-hero">
+          <div class="breadcrumb" onclick="showPage('insights')">
+            ← Insights &nbsp;/&nbsp; <span>Litigation</span>
+          </div>
+          <div class="art-tag">Litigation</div>
+          <h1>
+            Limitations on Revisional Jurisdiction: A Re-examination of High
+            Court Powers under the CPC
+          </h1>
+          <div class="art-meta">
+            <span>January 2026</span
+            ><span>By Rajiv S. Mehta, Founding Partner</span
+            ><span>12 min read</span>
+          </div>
+        </div>
+        <div class="article-body">
+          <p>
+            The power of the High Court to exercise revisional jurisdiction
+            under Section 115 of the Code of Civil Procedure, 1908 has long been
+            a subject of judicial controversy. Recent pronouncements from the
+            Supreme Court of India have, however, drawn clearer lines around the
+            scope of this jurisdiction, with significant consequences for
+            litigants and practitioners alike.
+          </p>
+          <h2>The Statutory Framework</h2>
+          <p>
+            Section 115 of the CPC confers on the High Court the power to call
+            for the record of any case decided by a subordinate court and to
+            examine whether the subordinate court has exercised a jurisdiction
+            not vested in it, failed to exercise a jurisdiction vested in it, or
+            acted with material irregularity in the exercise of its
+            jurisdiction. These three grounds form the bedrock of revisional
+            jurisdiction.
+          </p>
+          <p>
+            The provision was substantially amended by the Code of Civil
+            Procedure (Amendment) Act, 1999, which introduced a new proviso
+            explicitly barring the High Court from staying proceedings in
+            relation to an interlocutory order in the exercise of its revisional
+            jurisdiction under this section. The purpose of this amendment was
+            clear: to prevent the abuse of the revisional power as a tool for
+            delay by litigants aggrieved by adverse interlocutory orders.
+          </p>
+          <div class="article-pullquote">
+            "Revisional jurisdiction is supervisory, not appellate. The High
+            Court does not sit as a court of appeal or error — it supervises to
+            ensure the subordinate court has not usurped or abdicated
+            jurisdiction."
+          </div>
+          <h2>The Supreme Court's Recent Narrowing</h2>
+          <p>
+            In a series of decisions spanning the last three years, the Supreme
+            Court has progressively narrowed the circumstances in which High
+            Courts may entertain revision petitions against interlocutory
+            orders. The Court has consistently held that the mere fact that an
+            order causes prejudice to a party does not, by itself, bring it
+            within the revisional jurisdiction of the High Court. The error must
+            be jurisdictional in character.
+          </p>
+          <p>
+            The Court has drawn a sharp distinction between an error of law
+            within jurisdiction — which does not attract the revisional power —
+            and an error going to the root of jurisdiction, which does. This
+            distinction, while conceptually sound, has proved difficult to apply
+            in practice, giving rise to a body of conflicting High Court
+            decisions on where precisely the line falls.
+          </p>
+          <h2>Practical Consequences for Litigants</h2>
+          <p>
+            The tightening of revisional jurisdiction has a number of practical
+            consequences. First, litigants aggrieved by adverse interlocutory
+            orders in civil proceedings have fewer avenues for immediate relief.
+            The typical response — a revision petition before the High Court —
+            is now less likely to succeed unless the order can be characterised
+            as one going to the root of jurisdiction.
+          </p>
+          <p>
+            Second, there has been a noticeable shift toward writ petitions
+            under Article 226 and 227 of the Constitution as an alternative
+            route to challenge such orders. Article 227, which confers on the
+            High Court superintendence over all subordinate courts and
+            tribunals, is not subject to the same limitations as Section 115 and
+            has therefore become the preferred vehicle in many jurisdictions.
+          </p>
+          <h2>The Article 226/227 Safety Valve</h2>
+          <p>
+            The relationship between the revisional power under Section 115 and
+            the supervisory jurisdiction under Article 227 is complex and has
+            been the subject of considerable judicial attention. The Supreme
+            Court has clarified that the two are distinct and that the existence
+            of Section 115 does not circumscribe or limit the High Court's power
+            under Article 227.
+          </p>
+          <p>
+            However, the Court has also cautioned against using Article 227 as a
+            substitute for a revision petition, noting that the supervisory
+            jurisdiction is discretionary and should be exercised sparingly and
+            only in cases of manifest injustice or grave jurisdictional error.
+            The practical message is clear: litigants cannot routinely bypass
+            Section 115 by invoking Article 227.
+          </p>
+          <h2>Implications for Legal Practice</h2>
+          <p>
+            For practitioners, the evolving jurisprudence on revisional
+            jurisdiction underscores the importance of framing challenges to
+            interlocutory orders with precision. A petition that merely asserts
+            that the subordinate court fell into error — however serious —
+            without characterising the nature of that error in jurisdictional
+            terms is unlikely to succeed.
+          </p>
+          <p>
+            Equally important is the choice of remedy. In cases where a revision
+            petition under Section 115 is unlikely to meet the threshold,
+            careful consideration must be given to whether an appeal lies under
+            the CPC (particularly under Order XLIII), whether Article 226/227
+            can be sustainably invoked, or whether it is more prudent to allow
+            the matter to proceed to final disposal before seeking redress at
+            the appellate stage.
+          </p>
+          <hr class="section-divider" />
+          <div class="section-label">Related Articles</div>
+          <div class="related-grid">
+            <div
+              class="related-card"
+              onclick="showPage('article-commercial-courts')"
+            >
+              <div class="r-tag">Litigation</div>
+              <h5>
+                The Commercial Courts Act: Assessing Five Years of Expedited
+                Dispute Resolution
+              </h5>
+            </div>
+            <div class="related-card" onclick="showPage('article-gaar')">
+              <div class="r-tag">Tax Laws</div>
+              <h5>GAAR Applicability and the Substance-Over-Form Doctrine</h5>
+            </div>
+            <div
+              class="related-card"
+              onclick="showPage('article-ai-copyright')"
+            >
+              <div class="r-tag">Intellectual Property</div>
+              <h5>AI-Generated Works and Copyright Authorship in India</h5>
+            </div>
+          </div>
+          <div class="moved-inline-style-062">
+            <span class="article-back" onclick="showPage('insights')"
+              >← Back to Insights</span
+            >
+          </div>
+        </div>
+        <footer class="site-footer">
+          <span>© 2026 Law Chambers of Gaurav Gupta</span>
+          <div class="footer-links">
+            <a onclick="showPage('insights')">Insights</a
+            ><a onclick="showPage('home')">Home</a
+            ><a onclick="showPolicy('terms')">Terms of Use</a>
+          </div>
+        </footer>
+      </div>
+
+      <!-- ARTICLE 2: GAAR -->
+      <div class="page" id="page-article-gaar">
+        <div class="article-hero">
+          <div class="breadcrumb" onclick="showPage('insights')">
+            ← Insights &nbsp;/&nbsp; <span>Tax Laws</span>
+          </div>
+          <div class="art-tag">Tax Laws</div>
+          <h1>
+            GAAR Applicability and the Substance-Over-Form Doctrine in Indian
+            Tax Law
+          </h1>
+          <div class="art-meta">
+            <span>December 2025</span
+            ><span>By Priya K. Chandran, Partner — Taxation</span
+            ><span>14 min read</span>
+          </div>
+        </div>
+        <div class="article-body">
+          <p>
+            The General Anti-Avoidance Rules, commonly known as GAAR, came into
+            force in India with effect from 1 April 2017 after a protracted and
+            contentious gestation. Now several years into their operation, a
+            body of judicial and quasi-judicial interpretation has begun to
+            emerge, allowing practitioners to map — with somewhat greater
+            confidence — the terrain of legitimate tax planning and
+            impermissible avoidance.
+          </p>
+          <h2>The Statutory Architecture</h2>
+          <p>
+            GAAR is contained in Chapter X-A of the Income Tax Act, 1961,
+            comprising Sections 95 to 102. The rules empower the tax authorities
+            to declare an "impermissible avoidance arrangement" — broadly, any
+            arrangement whose main purpose is to obtain a tax benefit and which
+            lacks commercial substance, is not at arm's length, results in
+            misuse or abuse of the provisions of the Act, or is not carried out
+            in an ordinary manner — and then to disregard, combine, or
+            recharacterise the arrangement for tax purposes.
+          </p>
+          <p>
+            The breadth of these provisions was deliberately wide. Parliament
+            chose to enact GAAR as a general, principles-based provision rather
+            than a catalogue of specific anti-avoidance measures, reflecting the
+            recognition that tax avoidance is a moving target that cannot be
+            comprehensively captured by specific rules alone.
+          </p>
+          <div class="article-pullquote">
+            "The substance-over-form doctrine asks not what the parties did in
+            law, but what they achieved in fact — and whether the legal form
+            chosen bears any rational relationship to that achievement."
+          </div>
+          <h2>The Substance-Over-Form Doctrine</h2>
+          <p>
+            Central to the operation of GAAR is the concept of commercial
+            substance. Section 97 sets out an elaborate definition of what it
+            means for an arrangement to lack commercial substance: the
+            arrangement results in an insignificant or nil tax effect apart from
+            the tax benefit; it does not have a significant effect upon the
+            business risks of, or the cash flows to, the person concerned, apart
+            from the direct or indirect tax impact; or it is on terms that would
+            not ordinarily be employed by persons dealing at arm's length.
+          </p>
+          <p>
+            The substance-over-form doctrine, which underlies this analysis, is
+            not new to Indian tax law. The Supreme Court has, in a long line of
+            decisions beginning with McDowell and Company Ltd. v. CTO,
+            progressively moved away from a strict Westminster approach — under
+            which a taxpayer was free to arrange his affairs so as to minimise
+            tax — toward a more purposive approach that looks to the substance
+            of a transaction rather than its legal form.
+          </p>
+          <h2>ITAT's Evolving Jurisprudence</h2>
+          <p>
+            The Income Tax Appellate Tribunal has, since 2017, grappled with an
+            increasing number of GAAR cases, though the volume of reported
+            decisions remains modest relative to the overall number of
+            assessments. Several trends have emerged from the Tribunal's
+            decisions.
+          </p>
+          <p>
+            First, the Tribunal has emphasised that GAAR is not a substitute for
+            specific anti-avoidance provisions. Where a specific provision —
+            such as the transfer pricing rules or the Limitation on Benefits
+            provisions in tax treaties — squarely applies, the revenue
+            authorities ought to proceed under that provision rather than
+            invoking GAAR.
+          </p>
+          <p>
+            Second, the Tribunal has been reluctant to apply GAAR to
+            arrangements that were entered into before its commencement, even
+            where those arrangements continue to generate tax benefits after 1
+            April 2017. The principle of prospectivity has acted as an important
+            constraint on over-reach.
+          </p>
+          <h2>Treaty Override and GAAR</h2>
+          <p>
+            One of the most contentious issues in the early GAAR jurisprudence
+            has been the question of whether GAAR can override benefits
+            available under India's Double Taxation Avoidance Agreements. The
+            government's position — set out in the CBDT Circular issued in 2017
+            — is that GAAR can indeed override treaty benefits where the
+            arrangement is impermissible, notwithstanding the general principle
+            that treaty provisions prevail over domestic law.
+          </p>
+          <p>
+            This position has been received with considerable scepticism by the
+            tax bar. Critics point out that it effectively renders uncertain the
+            very certainty that tax treaties are intended to provide. The issue
+            remains unresolved at the level of the Supreme Court, though several
+            High Court decisions have taken varied positions on the question.
+          </p>
+          <h2>Guidance for Practitioners</h2>
+          <p>
+            For advisers structuring transactions, the practical implication of
+            the evolving GAAR jurisprudence is that commercial substance must be
+            demonstrable and documented at the time the arrangement is entered
+            into, not reconstructed after the fact during an assessment. Minutes
+            of board meetings, independent valuations, contemporaneous business
+            purpose memoranda, and arm's length pricing documentation are all
+            potentially relevant to resisting a GAAR challenge.
+          </p>
+          <p>
+            Equally, practitioners must be alert to the interaction between GAAR
+            and the Pillar Two global minimum tax rules, which India is expected
+            to adopt in some form in the coming years. Arrangements that reduce
+            effective tax rates below 15% may attract scrutiny under both
+            regimes simultaneously.
+          </p>
+          <hr class="section-divider" />
+          <div class="section-label">Related Articles</div>
+          <div class="related-grid">
+            <div class="related-card" onclick="showPage('article-pillar2')">
+              <div class="r-tag">Tax Laws</div>
+              <h5>Pillar Two and India: The Global Minimum Tax</h5>
+            </div>
+            <div class="related-card" onclick="showPage('article-revision')">
+              <div class="r-tag">Litigation</div>
+              <h5>Limitations on Revisional Jurisdiction under the CPC</h5>
+            </div>
+            <div class="related-card" onclick="showPage('article-patents')">
+              <div class="r-tag">Intellectual Property</div>
+              <h5>Section 3(d) and Pharmaceutical Innovation</h5>
+            </div>
+          </div>
+          <div class="moved-inline-style-063">
+            <span class="article-back" onclick="showPage('insights')"
+              >← Back to Insights</span
+            >
+          </div>
+        </div>
+        <footer class="site-footer">
+          <span>© 2026 Law Chambers of Gaurav Gupta</span>
+          <div class="footer-links">
+            <a onclick="showPage('insights')">Insights</a
+            ><a onclick="showPage('home')">Home</a
+            ><a onclick="showPolicy('terms')">Terms of Use</a>
+          </div>
+        </footer>
+      </div>
+
+      <!-- ARTICLE 3: SECTION 3(d) PATENTS -->
+      <div class="page" id="page-article-patents">
+        <div class="article-hero">
+          <div class="breadcrumb" onclick="showPage('insights')">
+            ← Insights &nbsp;/&nbsp; <span>Intellectual Property</span>
+          </div>
+          <div class="art-tag">Intellectual Property</div>
+          <h1>
+            The 'Evergreening' Debate: Section 3(d) of the Patents Act and
+            Pharmaceutical Innovation
+          </h1>
+          <div class="art-meta">
+            <span>November 2025</span
+            ><span>By Arjun V. Nair, Partner — Intellectual Property</span
+            ><span>13 min read</span>
+          </div>
+        </div>
+        <div class="article-body">
+          <p>
+            Section 3(d) of the Patents Act, 1970 — inserted by the Patents
+            (Amendment) Act, 2005 — has acquired an almost totemic significance
+            in the global debate around pharmaceutical patent law and access to
+            medicines. The provision, which bars patents for new forms of known
+            substances unless they demonstrate significantly enhanced efficacy,
+            was famously the subject of Novartis AG v. Union of India, in which
+            the Supreme Court upheld its constitutional validity and declined to
+            grant a patent for the beta crystalline form of imatinib mesylate.
+          </p>
+          <h2>The Text and Its Intent</h2>
+          <p>
+            Section 3(d) provides that the following are not inventions within
+            the meaning of the Patents Act: "the mere discovery of a new form of
+            a known substance which does not result in the enhancement of the
+            known efficacy of that substance or the mere discovery of any new
+            property or new use for a known substance or of the mere use of a
+            known process, machine or apparatus unless such known process
+            results in a new product or employs at least one new reactant." The
+            explanation adds that "salts, esters, ethers, polymorphs,
+            metabolites, pure form, particle size, isomers, mixtures of isomers,
+            complexes, combinations and other derivatives of known substance
+            shall be considered to be the same substance, unless they differ
+            significantly in properties with regard to efficacy."
+          </p>
+          <div class="article-pullquote">
+            "Section 3(d) is India's legislative answer to a global problem: how
+            to prevent the patent system from being used to extend monopolies on
+            medicines without a commensurate public benefit."
+          </div>
+          <h2>The Evergreening Problem</h2>
+          <p>
+            The term 'evergreening' refers to the practice of obtaining
+            successive patents on minor modifications of existing drugs — such
+            as a new salt, ester, or polymorph — without meaningful improvement
+            in therapeutic effect, in order to extend effective patent
+            protection beyond the original twenty-year term. This practice, well
+            documented in the pharmaceutical patent literature, is particularly
+            prevalent in respect of blockbuster drugs approaching patent expiry.
+          </p>
+          <p>
+            Section 3(d) was designed as a prophylactic against this practice.
+            By requiring that a new form of a known substance demonstrate
+            significantly enhanced efficacy before it can be patented, the
+            provision imposes a higher bar for pharmaceutical patents than that
+            applicable in most other jurisdictions. This has made India an
+            outlier in the global patent landscape and has attracted sustained
+            criticism from research-based pharmaceutical companies and their
+            industry associations.
+          </p>
+          <h2>Post-Novartis Jurisprudence</h2>
+          <p>
+            The Novartis decision of 2013 remains the touchstone for the
+            application of Section 3(d), but the jurisprudence has continued to
+            develop in the years since. High Courts and the Intellectual
+            Property Appellate Board — now abolished and replaced by the
+            jurisdiction of the High Courts under the Tribunals Reforms Act,
+            2021 — have addressed the provision in a number of subsequent cases.
+          </p>
+          <p>
+            The key question that has emerged from this body of decisions is
+            what constitutes "significantly enhanced efficacy" for the purposes
+            of the proviso to Section 3(d). The Supreme Court in Novartis held
+            that efficacy in the context of pharmaceutical products means
+            "therapeutic efficacy" — thereby excluding from consideration
+            improvements in other properties such as improved bioavailability,
+            reduced toxicity, or better stability, unless those improvements
+            translate into enhanced therapeutic effect at the clinical level.
+          </p>
+          <h2>Impact on Pharmaceutical Investment in India</h2>
+          <p>
+            The research-based pharmaceutical industry has long argued that
+            Section 3(d)'s requirements for enhanced efficacy create uncertainty
+            and deter investment in innovation in India. If a company cannot
+            obtain a patent for an improved formulation of an existing compound
+            in India, the argument runs, it has less incentive to develop and
+            launch that product in the Indian market.
+          </p>
+          <p>
+            The counter-argument — advanced by public health advocates and
+            generic manufacturers — is equally powerful: India's primary
+            obligation is to ensure access to affordable medicines for its
+            population, and Section 3(d) plays a critical role in keeping the
+            market open to generic competition after the expiry of original
+            patents on active compounds.
+          </p>
+          <h2>Recent High Court Developments</h2>
+          <p>
+            Several significant High Court decisions in 2024 and 2025 have added
+            nuance to the Section 3(d) jurisprudence. In particular, the Delhi
+            High Court has addressed the question of the appropriate evidentiary
+            standard for demonstrating enhanced efficacy, holding that
+            comparative clinical data — rather than in vitro or pharmacokinetic
+            data alone — is generally required to satisfy the Section 3(d)
+            proviso.
+          </p>
+          <p>
+            This development has practical consequences for applicants seeking
+            to prosecute pharmaceutical patents in India. Patent specifications
+            must be drafted to include, where available, clinical efficacy data
+            that demonstrates the improvement in therapeutic effect.
+            Pre-clinical data, while relevant, is unlikely to be sufficient on
+            its own.
+          </p>
+          <hr class="section-divider" />
+          <div class="section-label">Related Articles</div>
+          <div class="related-grid">
+            <div
+              class="related-card"
+              onclick="showPage('article-ai-copyright')"
+            >
+              <div class="r-tag">Intellectual Property</div>
+              <h5>AI-Generated Works and Copyright Authorship in India</h5>
+            </div>
+            <div class="related-card" onclick="showPage('article-gaar')">
+              <div class="r-tag">Tax Laws</div>
+              <h5>GAAR and the Substance-Over-Form Doctrine</h5>
+            </div>
+            <div class="related-card" onclick="showPage('article-revision')">
+              <div class="r-tag">Litigation</div>
+              <h5>Limitations on Revisional Jurisdiction under the CPC</h5>
+            </div>
+          </div>
+          <div class="moved-inline-style-064">
+            <span class="article-back" onclick="showPage('insights')"
+              >← Back to Insights</span
+            >
+          </div>
+        </div>
+        <footer class="site-footer">
+          <span>© 2026 Law Chambers of Gaurav Gupta</span>
+          <div class="footer-links">
+            <a onclick="showPage('insights')">Insights</a
+            ><a onclick="showPage('home')">Home</a
+            ><a onclick="showPolicy('terms')">Terms of Use</a>
+          </div>
+        </footer>
+      </div>
+
+      <!-- ARTICLE 4: COMMERCIAL COURTS -->
+      <div class="page" id="page-article-commercial-courts">
+        <div class="article-hero">
+          <div class="breadcrumb" onclick="showPage('insights')">
+            ← Insights &nbsp;/&nbsp; <span>Litigation</span>
+          </div>
+          <div class="art-tag">Litigation</div>
+          <h1>
+            The Commercial Courts Act: Assessing Five Years of Expedited Dispute
+            Resolution
+          </h1>
+          <div class="art-meta">
+            <span>October 2025</span><span>By Ananya Sharma, Associate</span
+            ><span>11 min read</span>
+          </div>
+        </div>
+        <div class="article-body">
+          <p>
+            When the Commercial Courts Act was enacted in 2015 and subsequently
+            amended in 2018 to extend its reach to all districts — not merely
+            cities with High Courts — it was hailed as a transformative step
+            toward making India's dispute resolution infrastructure fit for the
+            demands of a growing commercial economy. Five years on from its full
+            implementation, the record is instructive, if mixed.
+          </p>
+          <h2>The Architecture of the Act</h2>
+          <p>
+            The Commercial Courts Act established a dedicated hierarchy of
+            commercial courts to adjudicate "commercial disputes" — a defined
+            term that encompasses, among other things, disputes arising from
+            contracts relating to mercantile documents, export or import of
+            merchandise, admiralty matters, business to business transactions in
+            the supply of goods or services, and intellectual property rights.
+          </p>
+          <p>
+            The Act introduced a number of procedural innovations designed to
+            accelerate the resolution of commercial disputes: mandatory case
+            management conferences, strict adherence to the principle that a
+            party cannot amend its pleadings beyond the time limits specified in
+            the Act, a requirement for parties to file a Statement of Truth
+            verifying the pleadings, and a statutory obligation to attempt
+            pre-institution mediation before filing suit in cases where urgent
+            interim relief is not sought.
+          </p>
+          <div class="article-pullquote">
+            "Speed without quality is no justice. The Commercial Courts Act's
+            success must ultimately be measured not by docket clearance rates,
+            but by the quality and correctness of the decisions that emerge."
+          </div>
+          <h2>The Data: Pendency and Disposal</h2>
+          <p>
+            The National Judicial Data Grid provides a window — albeit imperfect
+            — into the performance of commercial courts across the country. The
+            data suggests a significant improvement in disposal rates for
+            commercial matters relative to the pre-Act position in equivalent
+            civil courts. Average time to first hearing has reduced, and the
+            proportion of matters pending beyond two years has declined in
+            several major jurisdictions.
+          </p>
+          <p>
+            However, the picture is uneven. Commercial courts in Delhi, Mumbai,
+            and Bengaluru have performed considerably better than those in
+            smaller cities, where the shortage of judges with exposure to
+            complex commercial litigation remains an acute problem. The 2018
+            extension of the Act to district-level courts has been only
+            partially successful because the supply of commercially experienced
+            judicial officers has not kept pace with the extension of
+            institutional coverage.
+          </p>
+          <h2>Pre-Institution Mediation: Promise Unfulfilled?</h2>
+          <p>
+            One of the most innovative features of the 2018 amendment was the
+            requirement for mandatory pre-institution mediation through the MSME
+            Facilitation Councils or other bodies notified under the Act. The
+            theory was sound: many commercial disputes are amenable to
+            settlement if the parties engage in structured dialogue before
+            litigation crystallises positions.
+          </p>
+          <p>
+            In practice, the mediation requirement has been poorly implemented.
+            The infrastructure of trained commercial mediators remains
+            underdeveloped. The process is widely perceived by litigants and
+            their lawyers as a procedural hurdle to be cleared rather than a
+            genuine opportunity for resolution. Settlement rates through
+            pre-institution mediation remain low.
+          </p>
+          <h2>Costs and the Deterrence of Unmeritorious Claims</h2>
+          <p>
+            One area in which the Act has had a more clearly positive impact is
+            the culture around costs in commercial litigation. The Act
+            introduced a principle — consistent with Order XVIII of the Civil
+            Procedure Code — that costs should follow the event in commercial
+            matters and that the court may impose actual costs including
+            advocate's fees. This provision has been applied with increasing
+            confidence by commercial courts, providing a measure of deterrence
+            against the filing of frivolous or vexatious claims.
+          </p>
+          <p>
+            The cultural shift is not complete — Indian courts remain
+            significantly more reluctant to award substantial costs than, say,
+            their English counterparts — but the trend is in the right direction
+            and represents a meaningful improvement over the pre-Act position
+            where adverse costs orders were rare and nominal.
+          </p>
+          <h2>Looking Ahead</h2>
+          <p>
+            The Commercial Courts Act was an important and largely positive
+            intervention. Its strengths — dedicated dockets, case management
+            discipline, costs sanctions — have produced measurable improvements
+            in the speed and quality of commercial dispute resolution in India's
+            major centres. Its weaknesses — the infrastructure deficit outside
+            major cities, the incomplete mediation ecosystem, and the shortage
+            of specialist judicial officers — require continued attention and
+            investment.
+          </p>
+          <hr class="section-divider" />
+          <div class="section-label">Related Articles</div>
+          <div class="related-grid">
+            <div class="related-card" onclick="showPage('article-revision')">
+              <div class="r-tag">Litigation</div>
+              <h5>Limitations on Revisional Jurisdiction under the CPC</h5>
+            </div>
+            <div class="related-card" onclick="showPage('article-gaar')">
+              <div class="r-tag">Tax Laws</div>
+              <h5>GAAR and the Substance-Over-Form Doctrine</h5>
+            </div>
+            <div
+              class="related-card"
+              onclick="showPage('article-ai-copyright')"
+            >
+              <div class="r-tag">Intellectual Property</div>
+              <h5>AI-Generated Works and Copyright Authorship</h5>
+            </div>
+          </div>
+          <div class="moved-inline-style-065">
+            <span class="article-back" onclick="showPage('insights')"
+              >← Back to Insights</span
+            >
+          </div>
+        </div>
+        <footer class="site-footer">
+          <span>© 2026 Law Chambers of Gaurav Gupta</span>
+          <div class="footer-links">
+            <a onclick="showPage('insights')">Insights</a
+            ><a onclick="showPage('home')">Home</a
+            ><a onclick="showPolicy('terms')">Terms of Use</a>
+          </div>
+        </footer>
+      </div>
+
+      <!-- ARTICLE 5: PILLAR TWO -->
+      <div class="page" id="page-article-pillar2">
+        <div class="article-hero">
+          <div class="breadcrumb" onclick="showPage('insights')">
+            ← Insights &nbsp;/&nbsp; <span>Tax Laws</span>
+          </div>
+          <div class="art-tag">Tax Laws</div>
+          <h1>
+            Pillar Two and India: Implications of the Global Minimum Tax for
+            Multinational Enterprises
+          </h1>
+          <div class="art-meta">
+            <span>September 2025</span
+            ><span>By Priya K. Chandran, Partner — Taxation</span
+            ><span>15 min read</span>
+          </div>
+        </div>
+        <div class="article-body">
+          <p>
+            The OECD/G20 Inclusive Framework's two-pillar solution to the tax
+            challenges arising from the digitalisation of the economy represents
+            the most fundamental reform of international tax architecture in a
+            generation. Pillar Two — the global minimum tax — seeks to ensure
+            that large multinational enterprise groups pay a minimum effective
+            tax rate of 15% on their profits in every jurisdiction where they
+            operate. For India, an active participant in the Inclusive Framework
+            and a G20 member, the implications are significant and multifaceted.
+          </p>
+          <h2>The Pillar Two Framework in Brief</h2>
+          <p>
+            The Global Anti-Base Erosion Rules — commonly referred to as GloBE —
+            are the operative rules through which Pillar Two's minimum tax
+            objective is achieved. The GloBE rules operate through a system of
+            "top-up taxes" that are triggered when a constituent entity of a
+            multinational group is taxed below the 15% minimum rate in a given
+            jurisdiction.
+          </p>
+          <p>
+            The primary charging rule is the Income Inclusion Rule (IIR), under
+            which a parent entity taxes its allocable share of low-taxed income
+            arising in a lower-taxed subsidiary. The backstop is the Undertaxed
+            Profits Rule (UTPR), which allocates top-up tax to other group
+            entities where the IIR has not been applied. A further tool — the
+            Qualified Domestic Minimum Top-Up Tax (QDMTT) — allows jurisdictions
+            to collect the top-up tax themselves rather than ceding it to parent
+            entity jurisdictions.
+          </p>
+          <div class="article-pullquote">
+            "The global minimum tax is not merely a tax policy measure — it is a
+            fundamental reordering of the international tax treaty network and
+            the competitive landscape for foreign direct investment."
+          </div>
+          <h2>India's Current Position</h2>
+          <p>
+            India has been a strong advocate for Pillar One — the reallocation
+            of taxing rights toward market jurisdictions — but has been notably
+            more circumspect about the domestic implementation of Pillar Two.
+            The Indian corporate tax rate, at 22% for domestic companies and 15%
+            for new manufacturing companies, is in most cases above the 15%
+            GloBE minimum rate. This means that India is not in itself a low-tax
+            jurisdiction for the purposes of Pillar Two — Indian group entities
+            are unlikely to generate top-up tax liability in parent entity
+            jurisdictions.
+          </p>
+          <p>
+            However, the picture is more complicated for Indian multinationals
+            with subsidiaries in low-tax jurisdictions such as Singapore,
+            Mauritius, or in special economic zones offering concessional rate
+            regimes. For these groups, Pillar Two may result in additional tax
+            liability at the parent entity level — either through the IIR if
+            India implements it, or through the UTPR if the parent is resident
+            in a jurisdiction that has implemented the rules.
+          </p>
+          <h2>The QDMTT Option</h2>
+          <p>
+            Perhaps the most significant near-term policy decision for India is
+            whether to implement a Qualified Domestic Minimum Top-Up Tax. A
+            QDMTT would allow India to capture the top-up tax on Indian
+            constituent entities of multinational groups that are taxed below
+            15% in India — most relevantly, entities benefiting from
+            concessional regimes in Special Economic Zones or International
+            Financial Services Centres such as GIFT City.
+          </p>
+          <p>
+            From a fiscal sovereignty perspective, the case for a QDMTT is
+            strong. Without it, the top-up tax on Indian low-taxed entities
+            would be collected by the home jurisdiction of the parent entity
+            rather than by India. A QDMTT would neutralise this outcome and
+            ensure that India retains the revenue that Pillar Two is intended to
+            reallocate.
+          </p>
+          <h2>Impact on Investment Incentives</h2>
+          <p>
+            The more complex question — and one with significant implications
+            for India's investment promotion strategy — is the extent to which
+            Pillar Two undermines the effectiveness of tax incentives as tools
+            for attracting foreign direct investment. The logic of Pillar Two is
+            that if a host jurisdiction offers a tax rate below 15%, the benefit
+            of that incentive is simply captured by the home jurisdiction of the
+            investor through the IIR or UTPR. The host jurisdiction bears the
+            economic cost of the incentive but derives none of the competitive
+            benefit.
+          </p>
+          <p>
+            This analysis has led some commentators to argue that Pillar Two
+            renders tax incentives in low-income countries redundant or even
+            counterproductive. India's position is nuanced: as a jurisdiction
+            with a generally above-minimum tax rate, India retains the ability
+            to offer investment incentives that work within the Pillar Two
+            architecture, provided those incentives do not reduce the effective
+            rate below 15%.
+          </p>
+          <h2>Next Steps for Indian Groups</h2>
+          <p>
+            For Indian multinational enterprise groups that fall within the
+            scope of Pillar Two — those with consolidated group revenue
+            exceeding €750 million — the immediate priorities are modelling and
+            assessment. Groups need to understand their GloBE effective tax rate
+            on a jurisdiction-by-jurisdiction basis and identify which entities
+            are potentially subject to top-up taxation. This requires a detailed
+            analysis of the GloBE income and covered taxes attributable to each
+            constituent entity, which is a substantially more complex exercise
+            than conventional effective tax rate analysis.
+          </p>
+          <hr class="section-divider" />
+          <div class="section-label">Related Articles</div>
+          <div class="related-grid">
+            <div class="related-card" onclick="showPage('article-gaar')">
+              <div class="r-tag">Tax Laws</div>
+              <h5>GAAR and the Substance-Over-Form Doctrine</h5>
+            </div>
+            <div
+              class="related-card"
+              onclick="showPage('article-commercial-courts')"
+            >
+              <div class="r-tag">Litigation</div>
+              <h5>The Commercial Courts Act: Five Years On</h5>
+            </div>
+            <div class="related-card" onclick="showPage('article-patents')">
+              <div class="r-tag">Intellectual Property</div>
+              <h5>Section 3(d) and Pharmaceutical Innovation</h5>
+            </div>
+          </div>
+          <div class="moved-inline-style-066">
+            <span class="article-back" onclick="showPage('insights')"
+              >← Back to Insights</span
+            >
+          </div>
+        </div>
+        <footer class="site-footer">
+          <span>© 2026 Law Chambers of Gaurav Gupta</span>
+          <div class="footer-links">
+            <a onclick="showPage('insights')">Insights</a
+            ><a onclick="showPage('home')">Home</a
+            ><a onclick="showPolicy('terms')">Terms of Use</a>
+          </div>
+        </footer>
+      </div>
+
+      <!-- ARTICLE 6: AI COPYRIGHT -->
+      <div class="page" id="page-article-ai-copyright">
+        <div class="article-hero">
+          <div class="breadcrumb" onclick="showPage('insights')">
+            ← Insights &nbsp;/&nbsp; <span>Intellectual Property</span>
+          </div>
+          <div class="art-tag">Intellectual Property</div>
+          <h1>
+            AI-Generated Works and Copyright Authorship: India's Legal Framework
+            at a Crossroads
+          </h1>
+          <div class="art-meta">
+            <span>August 2025</span
+            ><span>By Arjun V. Nair, Partner — Intellectual Property</span
+            ><span>13 min read</span>
+          </div>
+        </div>
+        <div class="article-body">
+          <p>
+            The emergence of generative artificial intelligence as a tool for
+            the mass creation of literary, artistic, musical, and dramatic works
+            has exposed a fundamental tension at the heart of copyright law: a
+            tension between the human-centred conception of authorship that
+            underlies the Copyright Act, 1957, and the technological reality
+            that increasingly sophisticated outputs are being produced with
+            minimal, or in some cases negligible, human creative contribution.
+          </p>
+          <h2>The Human Author Requirement</h2>
+          <p>
+            The Copyright Act, 1957 does not define "author" in general terms,
+            but the definition section identifies the author of different
+            categories of work: the person who causes the work to be made in the
+            case of a computer-generated work (Section 2(d)(vi)), the composer
+            in the case of a musical work, the artist in the case of an artistic
+            work, and so on. The general conception underlying the Act — and the
+            broader international copyright framework to which India is party —
+            is that copyright subsists in works produced through human
+            intellectual effort and creativity.
+          </p>
+          <p>
+            This conception is not merely a technical legal requirement. It
+            reflects a deeper normative commitment: copyright is a form of
+            property right granted to creators in recognition of their creative
+            labour and to provide an incentive for further creation. Where there
+            is no human creative act — or where the human contribution is so
+            minimal as to be legally irrelevant — the rationale for copyright
+            protection is absent or severely attenuated.
+          </p>
+          <div class="article-pullquote">
+            "If a generative AI system produces a novel in seconds in response
+            to a one-word prompt, is the person who typed that word the 'author'
+            of the novel? And if not, does the novel belong to anyone at all?"
+          </div>
+          <h2>Computer-Generated Works Under the Act</h2>
+          <p>
+            Section 2(d)(vi) of the Copyright Act provides that in the case of a
+            work generated by a computer, "the author shall be the person who
+            causes the work to be made." This provision — introduced by the
+            Copyright (Amendment) Act, 1994 — anticipated a world in which
+            computers were programmed tools that executed specific,
+            deterministic instructions in response to human direction. It did
+            not anticipate a world in which AI systems, trained on vast
+            datasets, generate creative outputs that are statistically
+            indistinguishable from human creative work.
+          </p>
+          <p>
+            The question of who "causes" an AI-generated work to be made is
+            genuinely difficult. Candidates include: the developer who created
+            and trained the AI model; the corporation that deploys the model as
+            a product or service; the user who provides the prompt or input that
+            leads to the specific output; and — on a purposive interpretation —
+            no one at all, if the output is so remote from any identifiable
+            human creative act as to preclude attribution.
+          </p>
+          <h2>Ownership and the Corporate Claimant</h2>
+          <p>
+            In practice, the most commercially significant question is not
+            philosophical authorship but economic ownership. The entities most
+            likely to assert copyright ownership in AI-generated works are
+            technology companies that develop and operate generative AI systems,
+            and businesses that deploy those systems to produce commercial
+            content at scale.
+          </p>
+          <p>
+            Under the "work made for hire" doctrine and its Indian equivalent,
+            an employer owns copyright in works produced by an employee in the
+            course of employment. But AI systems are not employees. The
+            relationship between the developer of an AI model and the outputs of
+            that model does not map neatly onto any existing category of
+            copyright law.
+          </p>
+          <h2>The Infringement Dimension</h2>
+          <p>
+            The question of AI-generated works cannot be separated from the
+            antecedent question of how those AI systems are trained. Generative
+            AI models are trained on enormous corpora of text, images, music,
+            and other content — much of which is protected by copyright.
+            Training a model on protected works raises serious questions under
+            the reproduction right and the right to authorise adaptation.
+          </p>
+          <p>
+            Indian copyright law does not contain a specific exception for AI
+            training. The fair dealing provisions of Section 52 of the Copyright
+            Act — which are narrower than the fair use doctrine applicable in
+            the United States — are unlikely to provide a reliable safe harbour
+            for the reproduction of copyright works at the scale required for AI
+            training.
+          </p>
+          <h2>The Way Forward</h2>
+          <p>
+            India's copyright framework requires legislative attention to
+            address the questions raised by AI-generated works. At a minimum,
+            clarity is needed on three questions: whether and on what conditions
+            AI-generated works attract copyright protection; who owns any
+            copyright that subsists in such works; and whether the reproduction
+            of copyright works for AI training purposes constitutes infringement
+            or falls within a permitted act.
+          </p>
+          <p>
+            These are not questions that courts can satisfactorily resolve
+            through interpretation of the existing Act. They require policy
+            choices — about the purpose of copyright, the appropriate incentives
+            for innovation in AI, and the rights of human creators whose work is
+            used to train AI systems — that ought to be made by Parliament after
+            proper consultation. The government's delay in addressing these
+            questions is itself a form of policy choice, and one that leaves the
+            legal landscape unnecessarily uncertain for all stakeholders.
+          </p>
+          <hr class="section-divider" />
+          <div class="section-label">Related Articles</div>
+          <div class="related-grid">
+            <div class="related-card" onclick="showPage('article-patents')">
+              <div class="r-tag">Intellectual Property</div>
+              <h5>Section 3(d) and Pharmaceutical Innovation</h5>
+            </div>
+            <div class="related-card" onclick="showPage('article-pillar2')">
+              <div class="r-tag">Tax Laws</div>
+              <h5>Pillar Two and India: The Global Minimum Tax</h5>
+            </div>
+            <div
+              class="related-card"
+              onclick="showPage('article-commercial-courts')"
+            >
+              <div class="r-tag">Litigation</div>
+              <h5>The Commercial Courts Act: Five Years On</h5>
+            </div>
+          </div>
+          <div class="moved-inline-style-067">
+            <span class="article-back" onclick="showPage('insights')"
+              >← Back to Insights</span
+            >
+          </div>
+        </div>
+        <footer class="site-footer">
+          <span>© 2026 Law Chambers of Gaurav Gupta</span>
+          <div class="footer-links">
+            <a onclick="showPage('insights')">Insights</a
+            ><a onclick="showPage('home')">Home</a
+            ><a onclick="showPolicy('terms')">Terms of Use</a>
+          </div>
+        </footer>
+      </div>
+
+      <!-- ═══ CONTACT ═══ -->
+      <div class="page" id="page-contact">
+        <div class="page-hero">
+          <div class="page-hero-eyebrow">Get in Touch</div>
+          <h1><em>Contact</em> Us</h1>
+          <p>
+            Reach out to the Law Chambers of Gaurav Gupta for queries on
+            indirect taxation, GST, litigation, or intellectual property
+            matters.
+          </p>
+        </div>
+        <div class="page-content">
+          <div class="two-col moved-inline-style-068">
+            <div>
+              <div class="section-label">Our Office</div>
+              <div class="section-title">Visit the <em>Chambers</em></div>
+              <div class="gold-line"></div>
+              <div class="highlight-block">
+                <h3>Law Chambers of Gaurav Gupta</h3>
+                <p>UGF, B-375, Lok Vihar<br />Pitampura, Delhi – 110034</p>
+                <p class="moved-inline-style-069">
+                  <a
+                    href="https://maps.app.goo.gl/zjtmS3GwV9vvtJNp8"
+                    target="_blank"
+                   
+                     class="moved-inline-style-070">📍 Open in Google Maps →</a
+                  >
+                </p>
+              </div>
+              <div class="highlight-block">
+                <h3>Phone &amp; Email</h3>
+                <p>
+                  📞
+                  <a
+                    href="tel:+919811013940"
+                   
+                     class="moved-inline-style-071">+91 98110 13940</a
+                  ><br />
+                  📞
+                  <a
+                    href="tel:01179681082"
+                   
+                     class="moved-inline-style-072">011 – 7968 1082</a
+                  ><br /><br />
+                  ✉
+                  <a
+                    href="/cdn-cgi/l/email-protection#0c6b6b797c786d226d687a4c6b616d6560226f6361"
+                   
+                     class="moved-inline-style-073"><span
+                      class="__cf_email__"
+                      data-cfemail="117676646165703f70756751767c70787d3f727e7c"
+                      >[email&#160;protected]</span
+                    ></a
+                  >
+                </p>
+              </div>
+              <div class="highlight-block">
+                <h3>Online Resource</h3>
+                <p>
+                  Visit Adv. Gupta's online GST reference portal:<br />
+                  <a
+                    href="http://www.gstindiaguide.com"
+                    target="_blank"
+                   
+                     class="moved-inline-style-074">🌐 www.gstindiaguide.com</a
+                  >
+                </p>
+              </div>
+            </div>
+            <div>
+              <div class="section-label">Send a Message</div>
+              <div class="section-title">Write to <em>Us</em></div>
+              <div class="gold-line"></div>
+              <p class="prose moved-inline-style-075">
+                Please note that sending a message through this form does not
+                create an attorney-client relationship. For urgent matters, we
+                recommend calling directly.
+              </p>
+              <div class="form-group">
+                <label>Your Name</label
+                ><input type="text" placeholder="Full name" />
+              </div>
+              <div class="form-group">
+                <label>Email Address</label
+                ><input type="email" placeholder="your@email.com" />
+              </div>
+              <div class="form-group">
+                <label>Phone Number</label
+                ><input type="tel" placeholder="+91 XXXXX XXXXX" />
+              </div>
+              <div class="form-group">
+                <label>Subject</label>
+                <select>
+                  <option>Select subject</option>
+                  <option>GST / Indirect Tax Advisory</option>
+                  <option>Tax Litigation</option>
+                  <option>Enforcement / Audit Representation</option>
+                  <option>Intellectual Property</option>
+                  <option>General Enquiry</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Message</label
+                ><textarea
+                  placeholder="Briefly describe your matter or query..."
+                ></textarea>
+              </div>
+              <button class="btn-primary">Send Message</button>
+              <p
+               
+               class="moved-inline-style-076">
+                In accordance with Bar Council of India Rules, this
+                communication does not constitute legal advice or create a
+                professional engagement.
+              </p>
+            </div>
+          </div>
+        </div>
+        <footer class="site-footer">
+          <span>© 2026 Law Chambers of Gaurav Gupta</span>
+          <div class="footer-links">
+            <a onclick="showPage('home')">Home</a
+            ><a onclick="showPolicy('terms')">Terms of Use</a
+            ><a onclick="showPolicy('privacy')">Privacy Policy</a>
+          </div>
+        </footer>
+      </div>
+    </div>
+    <!-- /#site-wrapper -->
+
+    <!-- ═══════════════════════════════════════════
+
+     PDF VIEWER OVERLAY
+═══════════════════════════════════════════ -->
+    <div
+      id="pdf-viewer-overlay"
+      class="hidden moved-inline-style-077"
+     
+    >
+      <div
+       
+       class="moved-inline-style-078">
+        <div
+          id="pdf-viewer-title"
+         
+         class="moved-inline-style-079"></div>
+        <button
+          onclick="closePdfViewer()"
+         
+         class="moved-inline-style-080">
+          ✕ Close
+        </button>
+      </div>
+      <iframe
+        id="pdf-viewer-frame"
+        src=""
+       
+       class="moved-inline-style-081"></iframe>
+    </div>
+
+    <script src="js/main.js"></script>
+  </body>
+</html>

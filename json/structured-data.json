@@ -1,0 +1,123 @@
+{
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "LegalService",
+            "@id": "https://www.advgaurav.com/#firm",
+            "name": "Law Chambers of Gaurav Gupta",
+            "alternateName": "LCGG",
+            "description": "A legal practice specialising in indirect taxation, GST, litigation before the Delhi High Court and Tax Tribunals, and intellectual property.",
+            "url": "https://www.advgaurav.com/",
+            "logo": "https://www.advgaurav.com/logo.png",
+            "image": "https://www.advgaurav.com/og-image.jpg",
+            "telephone": ["+91-9811013940", "+91-11-79681082"],
+            "email": "gaurav@advgaurav.com",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "UGF, B-375, Lok Vihar, Pitampura",
+              "addressLocality": "Delhi",
+              "postalCode": "110034",
+              "addressCountry": "IN"
+            },
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": 28.6975,
+              "longitude": 77.136
+            },
+            "hasMap": "https://maps.app.goo.gl/zjtmS3GwV9vvtJNp8",
+            "openingHoursSpecification": [
+              {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": [
+                  "Monday",
+                  "Tuesday",
+                  "Wednesday",
+                  "Thursday",
+                  "Friday"
+                ],
+                "opens": "10:00",
+                "closes": "18:00"
+              }
+            ],
+            "areaServed": {
+              "@type": "Country",
+              "name": "India"
+            },
+            "serviceType": [
+              "Indirect Tax Advisory",
+              "GST Litigation",
+              "Tax Tribunal Representation",
+              "Intellectual Property",
+              "Civil Litigation"
+            ],
+            "knowsAbout": [
+              "GST",
+              "Indirect Tax",
+              "Income Tax",
+              "CESTAT",
+              "Delhi High Court",
+              "ITAT",
+              "Intellectual Property",
+              "Service Tax"
+            ],
+            "sameAs": ["https://www.gstindiaguide.com"]
+          },
+          {
+            "@type": "Person",
+            "@id": "https://www.advgaurav.com/#gaurav-gupta",
+            "name": "Adv. (Dr.) Gaurav Gupta",
+            "honorificPrefix": "Adv. (Dr.)",
+            "jobTitle": "Senior Advocate & Tax Consultant",
+            "worksFor": { "@id": "https://www.advgaurav.com/#firm" },
+            "alumniOf": [
+              {
+                "@type": "CollegeOrUniversity",
+                "name": "Sri Ram College of Commerce, University of Delhi"
+              },
+              {
+                "@type": "CollegeOrUniversity",
+                "name": "OP Jindal Global University"
+              },
+              {
+                "@type": "CollegeOrUniversity",
+                "name": "Ecole Supérieure Robert de Sorbon, University of France"
+              }
+            ],
+            "hasCredential": [
+              {
+                "@type": "EducationalOccupationalCredential",
+                "name": "LL.M.",
+                "credentialCategory": "degree"
+              },
+              {
+                "@type": "EducationalOccupationalCredential",
+                "name": "Fellow Chartered Accountant (FCA)",
+                "credentialCategory": "professional"
+              },
+              {
+                "@type": "EducationalOccupationalCredential",
+                "name": "Doctorate in Taxation",
+                "credentialCategory": "degree"
+              }
+            ],
+            "knowsAbout": [
+              "GST",
+              "Indirect Tax",
+              "Service Tax",
+              "CESTAT",
+              "Tax Litigation"
+            ],
+            "url": "https://www.advgaurav.com/",
+            "sameAs": ["https://www.gstindiaguide.com"]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://www.advgaurav.com/#website",
+            "url": "https://www.advgaurav.com/",
+            "name": "Law Chambers of Gaurav Gupta",
+            "description": "Official website of the Law Chambers of Gaurav Gupta, advocates and legal consultants, Delhi.",
+            "publisher": { "@id": "https://www.advgaurav.com/#firm" },
+            "inLanguage": "en-IN"
+          }
+        ]
+      }

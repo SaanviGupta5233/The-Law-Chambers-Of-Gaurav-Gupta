@@ -1,0 +1,36 @@
+# Disable directory listings and the Apache version header.
+Options -Indexes
+ServerSignature Off
+
+# Protect configuration and database setup files.
+<FilesMatch "(config\.php|functions\.php|.*\.sql)">
+  Order allow,deny
+  Deny from all
+</FilesMatch>
+
+# Block direct access to private application directories.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^includes/ - [F,L]
+  RewriteRule ^uploads/ - [F,L]
+</IfModule>
+
+# Set basic response security headers.
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+</IfModule>
+
+# Upload/runtime limits for PHP 8 hosts.
+<IfModule mod_php8.c>
+  php_value upload_max_filesize 25M
+  php_value post_max_size 26M
+  php_value max_execution_time 120
+  php_value memory_limit 256M
+</IfModule>
+
+# Upload/runtime limits for PHP 7 hosts.
+<IfModule mod_php7.c>
+  php_value upload_max_filesize 25M
+  php_value post_max_size 26M
+</IfModule>

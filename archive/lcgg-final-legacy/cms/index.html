@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>LCGG — Admin Portal</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Jost:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/admin.css" />
+  </head>
+  <body>
+    <div id="ld"><div class="lspin"></div></div>
+
+    <!-- LOGIN -->
+    <div id="login" class="h">
+      <div class="lw">
+        <div class="lm">
+          <div class="lseal">&#9878;</div>
+          <h1>Law Chambers of Gaurav Gupta</h1>
+          <p>Admin Portal</p>
+        </div>
+        <div class="lcard">
+          <div class="lerr" id="lerr"></div>
+          <div class="lf">
+            <label>Username</label
+            ><input
+              id="lu"
+              type="text"
+              placeholder="lcgg_site_admin"
+              autocomplete="username"
+            />
+          </div>
+          <div class="lf">
+            <label>Password</label
+            ><input
+              id="lp"
+              type="password"
+              placeholder="Password"
+              autocomplete="current-password"
+            />
+          </div>
+          <button class="lbtn" id="lbtn">Sign In</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- APP -->
+    <div id="app" class="h">
+      <aside class="sb">
+        <div class="sbb">
+          <div class="ico">&#9878;</div>
+          <h2>LCGG Admin</h2>
+          <small>Management Portal</small>
+        </div>
+        <nav class="snav">
+          <div class="sg">Overview</div>
+          <div class="ni on" data-p="dash">
+            <span class="ic">&#9642;</span>Dashboard
+          </div>
+          <div class="sg">Content</div>
+          <div class="ni" data-p="arts">
+            <span class="ic">&#128196;</span>Articles
+          </div>
+          <div class="ni" data-p="upload">
+            <span class="ic">&#8679;</span>Upload Article
+          </div>
+          <div class="sg">Team</div>
+          <div class="ni" data-p="team">
+            <span class="ic">&#128101;</span>Team Members
+          </div>
+          <div class="ni" data-p="clients">
+            <span class="ic">&#127981;</span>Clients
+          </div>
+          <div class="sg">Records</div>
+          <div class="ni" data-p="ts">
+            <span class="ic">&#128336;</span>Timesheets
+          </div>
+          <div class="ni" data-p="exp">
+            <span class="ic">&#128176;</span>Expenses
+          </div>
+          <div class="sg">System</div>
+          <div class="ni" data-p="settings">
+            <span class="ic">&#9881;</span>Settings
+          </div>
+        </nav>
+        <div class="sbf">
+          <div class="ub">
+            <div class="ua">&#9878;</div>
+            <div>
+              <div class="un" id="sbu">lcgg_site_admin</div>
+              <div class="ur">Administrator</div>
+            </div>
+          </div>
+          <button class="lob" id="lobtn">Sign Out</button>
+        </div>
+      </aside>
+
+      <div class="mn">
+        <div class="tb">
+          <div>
+            <div class="tbt" id="tbt">Dashboard</div>
+            <div class="tbs" id="tbs">Overview</div>
+          </div>
+          <div class="moved-inline-style-001">
+            <a
+              href="../index.html"
+              target="_blank"
+             
+              data-inline-mouseover="1"
+              data-inline-mouseout="1"
+               class="moved-inline-style-002">&#127968; Homepage &#8599;</a
+            ><a
+              id="team-link"
+              href="team.html"
+              target="_blank"
+             
+              data-inline-mouseover="2"
+              data-inline-mouseout="2"
+               class="moved-inline-style-003">&#128101; Team Portal &#8599;</a
+            >
+          </div>
+        </div>
+        <div class="cnt">
+          <!-- DASHBOARD -->
+          <div class="pn on" id="p-dash">
+            <div class="scr">
+              <div class="sc">
+                <div class="scn" id="st-art">—</div>
+                <div class="scl">Published Articles</div>
+              </div>
+              <div class="sc g">
+                <div class="scn" id="st-team">—</div>
+                <div class="scl">Active Team Members</div>
+              </div>
+              <div class="sc o">
+                <div class="scn" id="st-hr">—</div>
+                <div class="scl">Hours This Month</div>
+              </div>
+              <div class="sc b">
+                <div class="scn" id="st-exp">—</div>
+                <div class="scl">Expenses Pending</div>
+              </div>
+            </div>
+            <div class="sh">
+              <div>
+                <h3>Recent Timesheets</h3>
+                <p>Latest entries from team</p>
+              </div>
+              <button class="bt bt-g" data-inline-click="1">View All</button>
+            </div>
+            <div class="tw" id="dash-ts">
+              <div class="mt-empty">
+                <div class="ei">&#128336;</div>
+                <p>No timesheet entries yet</p>
+              </div>
+            </div>
+            <div class="sh moved-inline-style-004">
+              <div>
+                <h3>Pending Expenses</h3>
+                <p>Awaiting your approval</p>
+              </div>
+              <button class="bt bt-g" data-inline-click="2">View All</button>
+            </div>
+            <div class="tw" id="dash-exp">
+              <div class="mt-empty">
+                <div class="ei">&#128176;</div>
+                <p>No pending expenses</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- ARTICLES -->
+          <div class="pn" id="p-arts">
+            <div class="sh">
+              <div>
+                <h3>All Articles</h3>
+                <p>Manage Insights content</p>
+              </div>
+              <button class="bt bt-g" data-inline-click="3">
+                &#43; Upload New
+              </button>
+            </div>
+            <div class="pills" id="art-pills">
+              <div class="pill on" data-cat="">All</div>
+              <div class="pill" data-cat="Tax Laws">Tax Laws</div>
+              <div class="pill" data-cat="GST">GST</div>
+              <div class="pill" data-cat="Indirect Tax">Indirect Tax</div>
+              <div class="pill" data-cat="Litigation">Litigation</div>
+              <div class="pill" data-cat="Intellectual Property">IP</div>
+              <div class="pill" data-cat="Newsletter">Newsletter</div>
+              <div class="pill" data-cat="General">General</div>
+            </div>
+            <div class="tw" id="arts-tbl"></div>
+          </div>
+
+          <!-- UPLOAD ARTICLE -->
+          <div class="pn" id="p-upload">
+            <div class="sh">
+              <div>
+                <h3>Upload New Article</h3>
+                <p>Add to Insights page</p>
+              </div>
+            </div>
+            <div class="fw">
+              <div class="fr2">
+                <div class="fg">
+                  <label>Title *</label
+                  ><input
+                    id="up-t"
+                    type="text"
+                    placeholder="Full article title"
+                  />
+                </div>
+                <div class="fg">
+                  <label>Category *</label
+                  ><select id="up-c">
+                    <option value="">Select…</option>
+                    <option>Tax Laws</option>
+                    <option>GST</option>
+                    <option>Indirect Tax</option>
+                    <option>Litigation</option>
+                    <option>Intellectual Property</option>
+                    <option>Newsletter</option>
+                    <option>General</option>
+                  </select>
+                </div>
+              </div>
+              <div class="fr2">
+                <div class="fg">
+                  <label>Publication Date *</label
+                  ><input id="up-d" type="text" placeholder="e.g. March 2026" />
+                </div>
+                <div class="fg">
+                  <label>Visibility</label
+                  ><select id="up-pub">
+                    <option value="1">Published</option>
+                    <option value="0">Draft</option>
+                  </select>
+                </div>
+              </div>
+              <div class="fg">
+                <label>Summary *</label
+                ><textarea
+                  id="up-s"
+                  placeholder="2–3 sentence summary shown on website Insights page"
+                ></textarea>
+              </div>
+              <div class="fg">
+                <label>Attach File (PDF, DOCX, Images — max 20 MB)</label>
+                <div class="drop" id="updrp">
+                  <input
+                    type="file"
+                    id="up-f"
+                    accept=".pdf,.docx,.doc,.xlsx,.ppt,.pptx,.jpg,.jpeg,.png"
+                  />
+                  <div class="di">&#128196;</div>
+                  <div class="dt">Drag &amp; drop or click to select</div>
+                  <div class="dn" id="up-fn"></div>
+                </div>
+              </div>
+              <div class="fst" id="up-st"></div>
+              <div class="moved-inline-style-005">
+                <button class="bt bt-g" id="upbtn">
+                  &#8679; Upload Article</button
+                ><button class="bt bt-o" data-inline-click="4">Clear</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- TEAM MEMBERS -->
+          <div class="pn" id="p-team">
+            <div class="sh">
+              <div>
+                <h3>Team Members</h3>
+                <p>Manage who can access the Team Portal</p>
+              </div>
+              <button class="bt bt-g" data-inline-click="5">
+                &#43; Add Member
+              </button>
+            </div>
+            <div class="tw" id="team-tbl"></div>
+          </div>
+
+          <!-- CLIENTS -->
+          <div class="pn" id="p-clients">
+            <div class="sh">
+              <div>
+                <h3>Clients &amp; Matters</h3>
+                <p>Master list used in timesheets and expenses</p>
+              </div>
+              <button class="bt bt-g" data-inline-click="6">
+                &#43; Add Client
+              </button>
+            </div>
+            <div class="tw" id="clients-tbl"></div>
+          </div>
+
+          <!-- TIMESHEETS -->
+          <div class="pn" id="p-ts">
+            <div class="sh">
+              <div>
+                <h3>All Timesheets</h3>
+                <p>All team timesheet entries</p>
+              </div>
+              <div class="sha">
+                <a
+                  class="bt bt-o"
+                  id="ts-export-btn"
+                  href="#"
+                  data-inline-click="7"
+                  >&#11123; Export CSV</a
+                >
+              </div>
+            </div>
+            <div class="fil">
+              <div>
+                <label>Member</label
+                ><select id="ts-fm" data-inline-change="1">
+                  <option value="">All Members</option>
+                </select>
+              </div>
+              <div>
+                <label>Client</label
+                ><select id="ts-fc" data-inline-change="2">
+                  <option value="">All Clients</option>
+                </select>
+              </div>
+              <div>
+                <label>From</label
+                ><input type="date" id="ts-from" data-inline-change="3" />
+              </div>
+              <div>
+                <label>To</label
+                ><input type="date" id="ts-to" data-inline-change="4" />
+              </div>
+              <div class="moved-inline-style-006">
+                <button class="bt bt-o" data-inline-click="8">
+                  Clear
+                </button>
+              </div>
+            </div>
+            <div class="moved-inline-style-007">
+              <div class="moved-inline-style-008">
+                Total Hours:
+                <strong id="ts-tot-h" class="moved-inline-style-009">—</strong>
+              </div>
+            </div>
+            <div class="tw" id="ts-tbl"></div>
+          </div>
+
+          <!-- EXPENSES -->
+          <div class="pn" id="p-exp">
+            <div class="sh">
+              <div>
+                <h3>All Expenses</h3>
+                <p>Review and approve team expenditures</p>
+              </div>
+              <div class="sha">
+                <a
+                  class="bt bt-o"
+                  href="#"
+                  data-inline-click="9"
+                  >&#11123; Export CSV</a
+                >
+              </div>
+            </div>
+            <div class="fil">
+              <div>
+                <label>Member</label
+                ><select id="ex-fm" data-inline-change="5">
+                  <option value="">All Members</option>
+                </select>
+              </div>
+              <div>
+                <label>Status</label
+                ><select id="ex-fs" data-inline-change="6">
+                  <option value="">All</option>
+                  <option value="pending">Pending</option>
+                  <option value="approved">Approved</option>
+                  <option value="rejected">Rejected</option>
+                </select>
+              </div>
+              <div>
+                <label>From</label
+                ><input type="date" id="ex-from" data-inline-change="7" />
+              </div>
+              <div>
+                <label>To</label
+                ><input type="date" id="ex-to" data-inline-change="8" />
+              </div>
+              <div class="moved-inline-style-010">
+                <button class="bt bt-o" data-inline-click="10">
+                  Clear
+                </button>
+              </div>
+            </div>
+            <div class="moved-inline-style-011">
+              <div class="moved-inline-style-012">
+                Total Amount:
+                <strong id="exp-tot-a" class="moved-inline-style-013">—</strong>
+              </div>
+            </div>
+            <div class="tw" id="exp-tbl"></div>
+          </div>
+
+          <!-- SETTINGS -->
+          <div class="pn" id="p-settings">
+            <div class="sh">
+              <div>
+                <h3>Settings</h3>
+                <p>Account &amp; API configuration</p>
+              </div>
+            </div>
+            <div class="scard">
+              <div class="sct">Change Admin Password</div>
+              <div class="fg">
+                <label>Current Password</label
+                ><input id="pw-c" type="password" />
+              </div>
+              <div class="fg">
+                <label>New Password</label><input id="pw-n" type="password" />
+              </div>
+              <div class="fg">
+                <label>Confirm New</label><input id="pw-cf" type="password" />
+              </div>
+              <div
+                id="pw-st"
+               
+               class="moved-inline-style-014"></div>
+              <button class="bt bt-g" id="pwbtn">Update Password</button>
+            </div>
+            <div class="scard">
+              <div class="sct">Public API Endpoint</div>
+              <p
+               
+               class="moved-inline-style-015">
+                Paste this into your law firm website Insights page.
+              </p>
+              <div class="cblk" id="api-ep">—</div>
+            </div>
+          </div>
+        </div>
+        <!-- /cnt -->
+      </div>
+      <!-- /mn -->
+    </div>
+    <!-- /app -->
+
+    <!-- MODALS -->
+    <!-- Add Team Member -->
+    <div class="mo h" id="mo-team">
+      <div class="mbox">
+        <div class="mh">
+          <h3 id="mo-team-ttl">Add Team Member</h3>
+          <button class="mc" data-inline-click="11">&#10005;</button>
+        </div>
+        <div class="mb">
+          <input type="hidden" id="tm-id" />
+          <div class="fr2">
+            <div class="fg">
+              <label>Full Name *</label
+              ><input id="tm-n" type="text" placeholder="Name" />
+            </div>
+            <div class="fg">
+              <label>Email *</label
+              ><input id="tm-e" type="email" placeholder="email@example.com" />
+            </div>
+          </div>
+          <div class="fr2">
+            <div class="fg">
+              <label>Designation</label
+              ><input
+                id="tm-d"
+                type="text"
+                placeholder="e.g. Associate, Intern"
+              />
+            </div>
+            <div class="fg">
+              <label id="tm-pw-lbl">Password *</label
+              ><input
+                id="tm-p"
+                type="password"
+                placeholder="Min 6 characters"
+              />
+            </div>
+          </div>
+          <div class="fst" id="tm-st"></div>
+        </div>
+        <div class="mf">
+          <button class="bt bt-o" data-inline-click="12">Cancel</button
+          ><button class="bt bt-g" id="tm-save">Save Member</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reset Password -->
+    <div class="mo h" id="mo-rpw">
+      <div class="mbox">
+        <div class="mh">
+          <h3>Reset Password</h3>
+          <button class="mc" data-inline-click="13">&#10005;</button>
+        </div>
+        <div class="mb">
+          <input type="hidden" id="rpw-id" />
+          <p
+           
+           class="moved-inline-style-016">
+            Set a new password for
+            <strong id="rpw-name" class="moved-inline-style-017"></strong>. They will
+            be logged out immediately.
+          </p>
+          <div class="fg">
+            <label>New Password *</label
+            ><input id="rpw-p" type="password" placeholder="Min 6 characters" />
+          </div>
+          <div class="fst" id="rpw-st"></div>
+        </div>
+        <div class="mf">
+          <button class="bt bt-o" data-inline-click="14">Cancel</button
+          ><button class="bt bt-g" id="rpw-save">Reset Password</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add/Edit Client -->
+    <div class="mo h" id="mo-client">
+      <div class="mbox">
+        <div class="mh">
+          <h3 id="mo-cl-ttl">Add Client</h3>
+          <button class="mc" data-inline-click="15">&#10005;</button>
+        </div>
+        <div class="mb">
+          <input type="hidden" id="cl-id" />
+          <div class="fg">
+            <label>Client / Matter Name *</label
+            ><input
+              id="cl-n"
+              type="text"
+              placeholder="e.g. ABC Pvt. Ltd. — GST Appeal"
+            />
+          </div>
+          <div class="fr2">
+            <div class="fg">
+              <label>GSTIN</label
+              ><input id="cl-g" type="text" placeholder="Optional" />
+            </div>
+            <div class="fg">
+              <label>Contact Person</label
+              ><input id="cl-c" type="text" placeholder="Optional" />
+            </div>
+          </div>
+          <div class="fst" id="cl-st"></div>
+        </div>
+        <div class="mf">
+          <button class="bt bt-o" data-inline-click="16">Cancel</button
+          ><button class="bt bt-g" id="cl-save">Save Client</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Expense Approve/Reject -->
+    <div class="mo h" id="mo-exp">
+      <div class="mbox moved-inline-style-018">
+        <div class="mh">
+          <h3 id="mo-exp-ttl">Review Expense</h3>
+          <button class="mc" data-inline-click="17">&#10005;</button>
+        </div>
+        <div class="mb" id="mo-exp-body"></div>
+        <div class="mf">
+          <button class="bt bt-o" data-inline-click="18">Close</button>
+          <button class="bt bt-d" id="exp-rej-btn">Reject</button>
+          <button class="bt bt-s" id="exp-apv-btn">Approve</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Edit Article -->
+    <div class="mo h" id="mo-art">
+      <div class="mbox">
+        <div class="mh">
+          <h3>Edit Article</h3>
+          <button class="mc" data-inline-click="19">&#10005;</button>
+        </div>
+        <div class="mb">
+          <input type="hidden" id="ea-id" />
+          <div class="fr2">
+            <div class="fg">
+              <label>Title *</label><input id="ea-t" type="text" />
+            </div>
+            <div class="fg">
+              <label>Category *</label
+              ><select id="ea-c">
+                <option>Tax Laws</option>
+                <option>GST</option>
+                <option>Indirect Tax</option>
+                <option>Litigation</option>
+                <option>Intellectual Property</option>
+                <option>Newsletter</option>
+                <option>General</option>
+              </select>
+            </div>
+          </div>
+          <div class="fr2">
+            <div class="fg">
+              <label>Publication Date *</label><input id="ea-d" type="text" />
+            </div>
+            <div class="fg">
+              <label>Visibility</label
+              ><select id="ea-pub">
+                <option value="1">Published</option>
+                <option value="0">Draft</option>
+              </select>
+            </div>
+          </div>
+          <div class="fg">
+            <label>Summary *</label><textarea id="ea-s"></textarea>
+          </div>
+          <div class="fg">
+            <label>Replace File</label>
+            <div class="drop moved-inline-style-019">
+              <input
+                type="file"
+                id="ea-f"
+                accept=".pdf,.docx,.doc,.xlsx,.jpg,.png"
+              />
+              <div class="dt moved-inline-style-020">
+                Click to replace existing file
+              </div>
+              <div class="dn" id="ea-fn"></div>
+            </div>
+          </div>
+        </div>
+        <div class="mf">
+          <button class="bt bt-o" data-inline-click="20">Cancel</button
+          ><button class="bt bt-g" id="ea-save">Save Changes</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="tw"></div>
+    <script src="js/admin.js"></script>
+  </body>
+</html>

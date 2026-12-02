@@ -1,0 +1,4 @@
+# Keep uploads private; files are served through download.php.
+Options -Indexes
+Order allow,deny
+Deny from all
