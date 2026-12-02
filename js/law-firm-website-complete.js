@@ -1,12 +1,4 @@
 // ── UTILITY ──────────────────────────────────────
-      function esc(s) {
-        return String(s || '')
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;');
-      }
-
       // ── DISCLAIMER ───────────────────────────────────
       function acceptSite() {
         document.getElementById('disclaimer-overlay').classList.add('hidden');
@@ -20,12 +12,25 @@
       }
 
       // ── DROPDOWN ─────────────────────────────────────
-      function toggleDropdown(e) {
-        e.stopPropagation();
-        document.getElementById('practice-menu').classList.toggle('open');
+      function toggleDropdown(event, menuId) {
+        event.preventDefault();
+        event.stopPropagation();
+
+        var menu = document.getElementById(menuId || 'practice-menu');
+        var shouldOpen = !menu.classList.contains('open');
+        closeDropdown();
+
+        if (shouldOpen) {
+          menu.classList.add('open');
+          event.currentTarget.setAttribute('aria-expanded', 'true');
+        }
       }
       function closeDropdown() {
-        document.getElementById('practice-menu').classList.remove('open');
+        document.querySelectorAll('.nav-dropdown-menu.open').forEach(function (menu) {
+          menu.classList.remove('open');
+          var trigger = document.querySelector('[aria-controls="' + menu.id + '"]');
+          if (trigger) trigger.setAttribute('aria-expanded', 'false');
+        });
       }
       document.addEventListener('click', function () {
         closeDropdown();
@@ -79,342 +84,80 @@
         if (name === 'insights') renderInsights();
       }
 
-      // ── STORAGE ──────────────────────────────────────
-      var SKEY = 'lcgg_articles_v1';
-      function getArticles() {
+      // ── PUBLISHED INSIGHTS ──────────────────────────
+      async function renderInsights() {
+        var container = document.getElementById('dynamic-insights-grid');
+        if (!container) return;
+
+        container.classList.add('insights-empty');
+        container.textContent = 'Loading published insights…';
+
         try {
-          var r = localStorage.getItem(SKEY);
-          return r ? JSON.parse(r) : [];
-        } catch (e) {
-          return [];
-        }
-      }
-      function saveArticles(arr) {
-        try {
-          localStorage.setItem(SKEY, JSON.stringify(arr));
-          return true;
-        } catch (e) {
-          if (e.name === 'QuotaExceededError')
-            alert('Storage full. Export a backup and delete some articles.');
-          return false;
+          var response = await fetch('cms/api.php/articles?limit=50');
+          if (!response.ok) throw new Error('Could not load insights');
+
+          var result = await response.json();
+          var articles = Array.isArray(result.articles) ? result.articles : [];
+          if (!articles.length) {
+            container.textContent = 'No published insights yet.';
+            return;
+          }
+
+          container.classList.remove('insights-empty');
+          var cards = articles.map(function (article) {
+            var card = document.createElement('a');
+            card.className = 'insight-card';
+            card.href = 'cms/download.php?id=' + encodeURIComponent(article.id);
+            card.target = '_blank';
+            card.rel = 'noopener';
+
+            var meta = document.createElement('div');
+            meta.className = 'insight-meta';
+
+            var category = document.createElement('div');
+            category.className = 'tag';
+            category.textContent = article.category || 'Insight';
+
+            var title = document.createElement('h4');
+            title.textContent = article.title || 'Untitled insight';
+            meta.append(category, title);
+
+            var summary = document.createElement('p');
+            summary.textContent = article.summary || '';
+
+            var footer = document.createElement('div');
+            footer.className = 'insight-footer';
+
+            var date = document.createElement('span');
+            date.className = 'date';
+            date.textContent = article.pub_date || '';
+
+            var readMore = document.createElement('span');
+            readMore.className = 'read-more';
+            readMore.textContent = 'Read PDF →';
+            footer.append(date, readMore);
+            card.append(meta, summary, footer);
+            return card;
+          });
+
+          container.replaceChildren.apply(container, cards);
+        } catch (error) {
+          container.textContent = 'Insights are temporarily unavailable.';
         }
       }
 
-      // ── RENDER DYNAMIC INSIGHTS ──────────────────────
-      function renderInsights() {
-        var c = document.getElementById('dynamic-insights-grid');
-        if (!c) return;
-        var arts = getArticles();
-        if (!arts.length) {
-          c.innerHTML =
-            '<div style="grid-column:1/-1;padding:2rem;text-align:center;border:1px dashed rgba(184,154,90,0.2);color:var(--muted);font-size:0.82rem;">No uploaded articles yet.</div>';
-          return;
-        }
-        arts.sort(function (a, b) {
-          return new Date(b.uploadedAt) - new Date(a.uploadedAt);
-        });
-        c.innerHTML = arts
-          .map(function (a) {
-            return (
-              '<div class="insight-card" onclick="openPdf(\'' +
-              esc(a.id) +
-              '\')">' +
-              '<div class="insight-meta"><div class="tag">' +
-              esc(a.category) +
-              '</div><h4>' +
-              esc(a.title) +
-              '</h4></div>' +
-              '<p>' +
-              esc(a.summary) +
-              '</p>' +
-              '<div class="insight-footer"><span class="date">' +
-              esc(a.date) +
-              '</span><span class="read-more">Read PDF &rarr;</span></div>' +
-              '</div>'
-            );
-          })
-          .join('');
-      }
-
-      // ── PDF VIEWER ───────────────────────────────────
-      var _blobUrl = null;
-      function openPdf(id) {
-        var arts = getArticles();
-        var a = arts.find(function (x) {
-          return x.id === id;
-        });
-        if (!a) return;
-        if (_blobUrl) {
-          URL.revokeObjectURL(_blobUrl);
-          _blobUrl = null;
-        }
-        var bin = atob(a.pdfBase64),
-          bytes = new Uint8Array(bin.length);
-        for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-        _blobUrl = URL.createObjectURL(
-          new Blob([bytes], { type: 'application/pdf' }),
-        );
-        document.getElementById('pdf-viewer-title').textContent = a.title;
-        document.getElementById('pdf-viewer-frame').src = _blobUrl;
-        document
-          .getElementById('pdf-viewer-overlay')
-          .classList.remove('hidden');
-        document.body.style.overflow = 'hidden';
-      }
-      function closePdfViewer() {
-        document.getElementById('pdf-viewer-overlay').classList.add('hidden');
-        document.getElementById('pdf-viewer-frame').src = '';
-        if (_blobUrl) {
-          URL.revokeObjectURL(_blobUrl);
-          _blobUrl = null;
-        }
-        document.body.style.overflow = '';
-      }
-
-      // ── ADMIN LOGIN ──────────────────────────────────
-      var ADMIN_PW = 'lcgg@admin2026';
-      var _authed = false;
-
+      // Route old admin shortcuts to the secured CMS login page.
       function showAdminLogin() {
-        document
-          .getElementById('admin-login-overlay')
-          .classList.remove('hidden');
-        document.getElementById('admin-pw-input').value = '';
-        document.getElementById('admin-pw-error').style.display = 'none';
-        document.body.style.overflow = 'hidden';
-        setTimeout(function () {
-          document.getElementById('admin-pw-input').focus();
-        }, 80);
+        window.location.href = 'cms/index.html';
       }
-      function closeAdminLogin() {
-        document.getElementById('admin-login-overlay').classList.add('hidden');
-        if (!_authed) document.body.style.overflow = '';
-      }
-      function submitAdminLogin() {
-        if (document.getElementById('admin-pw-input').value === ADMIN_PW) {
-          _authed = true;
-          closeAdminLogin();
-          openAdminPanel();
-        } else {
-          document.getElementById('admin-pw-error').style.display = 'block';
-          document.getElementById('admin-pw-input').value = '';
-          document.getElementById('admin-pw-input').focus();
-        }
-      }
-
-      // ── ADMIN PANEL ──────────────────────────────────
-      function openAdminPanel() {
-        if (!_authed) {
-          showAdminLogin();
-          return;
-        }
-        document.getElementById('adm-title').value = '';
-        document.getElementById('adm-date').value = '';
-        document.getElementById('adm-summary').value = '';
-        document.getElementById('adm-file').value = '';
-        document.getElementById('adm-filename').textContent = '';
-        document.getElementById('adm-upload-status').textContent = '';
-        renderAdminList();
-        document
-          .getElementById('admin-panel-overlay')
-          .classList.remove('hidden');
-        document.body.style.overflow = 'hidden';
-      }
-      function closeAdminPanel() {
-        document.getElementById('admin-panel-overlay').classList.add('hidden');
-        document.body.style.overflow = '';
-        renderInsights();
-      }
-      function adminFileChosen(inp) {
-        document.getElementById('adm-filename').textContent =
-          inp.files && inp.files[0] ? '&#128206; ' + inp.files[0].name : '';
-      }
-      function renderAdminList() {
-        var list = document.getElementById('admin-article-list');
-        var cnt = document.getElementById('adm-count');
-        var arts = getArticles();
-        arts.sort(function (a, b) {
-          return new Date(b.uploadedAt) - new Date(a.uploadedAt);
-        });
-        if (cnt)
-          cnt.textContent =
-            arts.length + ' article' + (arts.length === 1 ? '' : 's');
-        if (!arts.length) {
-          list.innerHTML =
-            '<div style="color:var(--muted);font-size:0.8rem;padding:1.5rem 0;text-align:center;">No articles uploaded yet.</div>';
-          return;
-        }
-        list.innerHTML = arts
-          .map(function (a) {
-            var kb = a.pdfBase64
-              ? Math.round((a.pdfBase64.length * 0.75) / 1024)
-              : 0;
-            return (
-              '<div style="padding:0.9rem 0;border-bottom:1px solid rgba(184,154,90,0.1);">' +
-              '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:0.8rem;">' +
-              '<div style="flex:1;min-width:0;">' +
-              '<div style="font-family:\'Cormorant Garamond\',serif;font-size:0.95rem;color:var(--cream);line-height:1.3;margin-bottom:0.25rem;">' +
-              esc(a.title) +
-              '</div>' +
-              '<div style="font-size:0.65rem;color:var(--gold);letter-spacing:0.08em;">' +
-              esc(a.category) +
-              ' &nbsp;&middot;&nbsp; ' +
-              esc(a.date) +
-              ' &nbsp;&middot;&nbsp; <span style="color:var(--muted);">' +
-              kb +
-              ' KB</span></div>' +
-              '</div>' +
-              '<div style="display:flex;gap:0.4rem;flex-shrink:0;">' +
-              '<button onclick="openPdf(\'' +
-              esc(a.id) +
-              '\')" style="background:transparent;border:1px solid var(--border);color:var(--gold);padding:0.3rem 0.7rem;font-size:0.62rem;letter-spacing:0.08em;cursor:pointer;font-family:\'Jost\',sans-serif;">VIEW</button>' +
-              '<button onclick="deleteArticle(\'' +
-              esc(a.id) +
-              '\')" style="background:transparent;border:1px solid #c0392b;color:#c0392b;padding:0.3rem 0.7rem;font-size:0.62rem;letter-spacing:0.08em;cursor:pointer;font-family:\'Jost\',sans-serif;">DEL</button>' +
-              '</div>' +
-              '</div>' +
-              '</div>'
-            );
-          })
-          .join('');
-      }
-      function deleteArticle(id) {
-        if (!confirm('Delete this article? This cannot be undone.')) return;
-        saveArticles(
-          getArticles().filter(function (a) {
-            return a.id !== id;
-          }),
-        );
-        renderAdminList();
-      }
-      function adminUpload() {
-        var title = (document.getElementById('adm-title').value || '').trim();
-        var cat = document.getElementById('adm-category').value;
-        var date = (document.getElementById('adm-date').value || '').trim();
-        var summ = (document.getElementById('adm-summary').value || '').trim();
-        var fi = document.getElementById('adm-file');
-        var st = document.getElementById('adm-upload-status');
-        if (!title || !date || !summ || !fi.files || !fi.files.length) {
-          st.style.color = '#e74c3c';
-          st.textContent = 'Please fill all fields and select a PDF file.';
-          return;
-        }
-        var f = fi.files[0];
-        if (f.type !== 'application/pdf') {
-          st.style.color = '#e74c3c';
-          st.textContent = 'Only PDF files accepted.';
-          return;
-        }
-        if (f.size > 10 * 1024 * 1024) {
-          st.style.color = '#e74c3c';
-          st.textContent = 'File too large — maximum 10 MB.';
-          return;
-        }
-        st.style.color = 'var(--muted2)';
-        st.textContent = 'Reading file\u2026';
-        var r = new FileReader();
-        r.onload = function (e) {
-          var art = {
-            id:
-              'art_' +
-              Date.now() +
-              '_' +
-              Math.random().toString(36).slice(2, 6),
-            title: title,
-            category: cat,
-            date: date,
-            summary: summ,
-            pdfBase64: e.target.result.split(',')[1],
-            uploadedAt: new Date().toISOString(),
-          };
-          var arts = getArticles();
-          arts.push(art);
-          if (saveArticles(arts)) {
-            st.style.color = 'var(--gold)';
-            st.textContent = '\u2713 Uploaded: "' + title + '"';
-            document.getElementById('adm-title').value = '';
-            document.getElementById('adm-date').value = '';
-            document.getElementById('adm-summary').value = '';
-            fi.value = '';
-            document.getElementById('adm-filename').textContent = '';
-            renderAdminList();
-          }
-        };
-        r.onerror = function () {
-          st.style.color = '#e74c3c';
-          st.textContent = 'Error reading file.';
-        };
-        r.readAsDataURL(f);
-      }
-
-      // ── EXPORT / IMPORT ──────────────────────────────
-      function exportData() {
-        var arts = getArticles();
-        if (!arts.length) {
-          alert('No articles to export.');
-          return;
-        }
-        var blob = new Blob(
-          [
-            JSON.stringify(
-              { exported: new Date().toISOString(), articles: arts },
-              null,
-              2,
-            ),
-          ],
-          { type: 'application/json' },
-        );
-        var url = URL.createObjectURL(blob),
-          a = document.createElement('a');
-        a.href = url;
-        a.download =
-          'lcgg-backup-' + new Date().toISOString().slice(0, 10) + '.json';
-        a.click();
-        URL.revokeObjectURL(url);
-      }
-      function importData(inp) {
-        if (!inp.files || !inp.files[0]) return;
-        var r = new FileReader();
-        r.onload = function (e) {
-          try {
-            var d = JSON.parse(e.target.result);
-            if (!d.articles || !Array.isArray(d.articles))
-              throw new Error('bad');
-            var ex = getArticles(),
-              ids = ex.map(function (a) {
-                return a.id;
-              });
-            var nw = d.articles.filter(function (a) {
-              return !ids.includes(a.id);
-            });
-            if (saveArticles(ex.concat(nw))) {
-              alert(
-                'Imported ' +
-                  nw.length +
-                  ' new article(s). ' +
-                  (d.articles.length - nw.length) +
-                  ' duplicate(s) skipped.',
-              );
-              renderAdminList();
-            }
-          } catch (err) {
-            alert('Invalid backup file.');
-          }
-        };
-        r.readAsText(inp.files[0]);
-        inp.value = '';
-      }
-
-      // ── SECRET HASH TRIGGER ──────────────────────────
       function checkHash() {
         if (window.location.hash === '#admin') {
-          history.replaceState(null, null, ' ');
+          history.replaceState(null, '', window.location.pathname + window.location.search);
           showAdminLogin();
         }
       }
       window.addEventListener('hashchange', checkHash);
 
-      // ══════════════════════════════════════════════
       // FORM SUBMISSIONS — mailto: gaurav@advgaurav.com
       // ══════════════════════════════════════════════
       var FORM_TO = 'gaurav@advgaurav.com';
@@ -534,16 +277,6 @@
       }
 
       // ── INIT ────────────────────────────────────
-      document
-        .getElementById('admin-pw-input')
-        .addEventListener('keydown', function (e) {
-          if (e.key === 'Enter') submitAdminLogin();
-        });
-      document
-        .getElementById('close-admin-btn')
-        .addEventListener('click', function () {
-          closeAdminPanel();
-        });
       renderInsights();
       checkHash();
       document.body.style.overflow = 'hidden'; // locked until disclaimer accepted
@@ -906,44 +639,14 @@ var extractedInlineHandlers = {
     117: function (event) {
       showAdminLogin()
     },
-    118: function (event) {
-      closePdfViewer()
-    },
-    119: function (event) {
-      submitAdminLogin()
-    },
-    120: function (event) {
-      closeAdminLogin()
-    },
-    121: function (event) {
-      document.getElementById('adm-file').click()
-    },
-    122: function (event) {
-      adminUpload()
-    },
-    123: function (event) {
-      exportData()
-    },
-    124: function (event) {
-      document.getElementById('import-file').click()
-    },
-  },
-  change: {
-    1: function (event) {
-      adminFileChosen(this)
-    },
-    2: function (event) {
-      importData(this)
+    125: function (event) {
+      toggleDropdown(event, 'account-menu')
     },
   },
 };
 document.querySelectorAll("[data-inline-click]").forEach(function (element) {
   var handler = extractedInlineHandlers.click[element.getAttribute("data-inline-click")];
   if (handler) element.onclick = function (event) { return handler.call(this, event); };
-});
-document.querySelectorAll("[data-inline-change]").forEach(function (element) {
-  var handler = extractedInlineHandlers.change[element.getAttribute("data-inline-change")];
-  if (handler) element.onchange = function (event) { return handler.call(this, event); };
 });
 // Load the SEO structured data from the JSON asset and add it to the document.
 fetch('json/structured-data.json')

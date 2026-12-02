@@ -317,7 +317,14 @@
       </div>
       <div class="nav-links">
         <div class="nav-dropdown" id="practice-dropdown">
-          <a data-inline-click="11">Practice Areas &#9660;</a>
+          <a
+            href="#practice-areas"
+            aria-haspopup="true"
+            aria-expanded="false"
+            aria-controls="practice-menu"
+            data-inline-click="11"
+            >Practice Areas &#9660;</a
+          >
           <div class="nav-dropdown-menu" id="practice-menu">
             <a
               data-inline-click="12"
@@ -337,6 +344,25 @@
         <a id="nav-insights" data-inline-click="16">Insights</a>
         <a id="nav-join" data-inline-click="17">Join the Chamber</a>
         <a id="nav-contact" data-inline-click="18">Contact</a>
+        <div class="nav-dropdown" id="account-dropdown">
+          <a
+            href="#account-menu"
+            aria-haspopup="true"
+            aria-expanded="false"
+            aria-controls="account-menu"
+            data-inline-click="125"
+            >Sign In &#9660;</a
+          >
+          <div class="nav-dropdown-menu" id="account-menu">
+            <a href="cms/index.html">Admin Sign In</a>
+            <a href="cms/team.html">Team Sign In</a>
+            <a
+              href="mailto:gaurav@advgaurav.com?subject=Team%20Portal%20Sign%20Up%20Request&body=Hello%2C%20I%20would%20like%20to%20request%20a%20team%20portal%20account.%20My%20name%20is%3A%20"
+              title="Request a team account by email"
+              >Sign Up / Request Access</a
+            >
+          </div>
+        </div>
       </div>
     </nav>
 
@@ -2378,268 +2404,6 @@
           >
         </div>
       </footer>
-    </div>
-
-    <!-- ══════════════════════════════════════════════════════════
-     PDF VIEWER OVERLAY
-══════════════════════════════════════════════════════════ -->
-    <div id="pdf-viewer-overlay" class="hidden">
-      <div
-       
-       class="moved-inline-style-085">
-        <div
-          id="pdf-viewer-title"
-         
-         class="moved-inline-style-086"></div>
-        <button
-          data-inline-click="118"
-         
-         class="moved-inline-style-087">
-          &#10005; Close
-        </button>
-      </div>
-      <iframe
-        id="pdf-viewer-frame"
-        src=""
-       
-       class="moved-inline-style-088"></iframe>
-    </div>
-
-    <!-- ══════════════════════════════════════════════════════════
-     ADMIN LOGIN OVERLAY
-══════════════════════════════════════════════════════════ -->
-    <div id="admin-login-overlay" class="hidden">
-      <div
-       
-       class="moved-inline-style-089">
-        <div class="moved-inline-style-090">
-          &#128274;
-        </div>
-        <div
-         
-         class="moved-inline-style-091">
-          Admin Access
-        </div>
-        <div
-         
-         class="moved-inline-style-092">
-          Law Chambers of Gaurav Gupta
-        </div>
-        <input
-          id="admin-pw-input"
-          type="password"
-          placeholder="Enter password"
-         
-         class="moved-inline-style-093"/>
-        <div
-          id="admin-pw-error"
-         
-         class="moved-inline-style-094">
-          Incorrect password. Please try again.
-        </div>
-        <div class="moved-inline-style-095">
-          <button
-            data-inline-click="119"
-           
-           class="moved-inline-style-096">
-            Enter
-          </button>
-          <button
-            data-inline-click="120"
-           
-           class="moved-inline-style-097">
-            Cancel
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <!-- ══════════════════════════════════════════════════════════
-     ADMIN PANEL OVERLAY
-══════════════════════════════════════════════════════════ -->
-    <div id="admin-panel-overlay" class="hidden moved-inline-style-098">
-      <div class="moved-inline-style-099">
-        <!-- Header -->
-        <div
-         
-         class="moved-inline-style-100">
-          <div>
-            <div
-             
-             class="moved-inline-style-101">
-              Admin Panel
-            </div>
-            <div
-             
-             class="moved-inline-style-102">
-              Manage <em class="moved-inline-style-103">Insights</em>
-            </div>
-          </div>
-          <button
-            id="close-admin-btn"
-           
-           class="moved-inline-style-104">
-            &#10005; Close Panel
-          </button>
-        </div>
-        <!-- Two columns -->
-        <div class="moved-inline-style-105">
-          <!-- Upload form -->
-          <div>
-            <div
-             
-             class="moved-inline-style-106">
-              Upload New Article
-            </div>
-            <div class="moved-inline-style-107">
-              <label
-               
-                 class="moved-inline-style-108">Article Title *</label
-              >
-              <input
-                id="adm-title"
-                type="text"
-                placeholder="Full article title"
-               
-               class="moved-inline-style-109"/>
-            </div>
-            <div
-             
-             class="moved-inline-style-110">
-              <div>
-                <label
-                 
-                   class="moved-inline-style-111">Category *</label
-                >
-                <select
-                  id="adm-category"
-                 
-                 class="moved-inline-style-112">
-                  <option>Tax Laws</option>
-                  <option>GST</option>
-                  <option>Indirect Tax</option>
-                  <option>Litigation</option>
-                  <option>Intellectual Property</option>
-                  <option>General</option>
-                </select>
-              </div>
-              <div>
-                <label
-                 
-                   class="moved-inline-style-113">Date *</label
-                >
-                <input
-                  id="adm-date"
-                  type="text"
-                  placeholder="e.g. March 2026"
-                 
-                 class="moved-inline-style-114"/>
-              </div>
-            </div>
-            <div class="moved-inline-style-115">
-              <label
-               
-                 class="moved-inline-style-116">Summary *</label
-              >
-              <textarea
-                id="adm-summary"
-                placeholder="2-3 sentence summary for the Insights page..."
-               
-               class="moved-inline-style-117"></textarea>
-            </div>
-            <div class="moved-inline-style-118">
-              <label
-               
-                 class="moved-inline-style-119">PDF File * (max 10 MB)</label
-              >
-              <div
-                data-inline-click="121"
-               
-               class="moved-inline-style-120">
-                <div class="moved-inline-style-121">
-                  &#128196;
-                </div>
-                <div class="moved-inline-style-122">
-                  Click to select PDF
-                </div>
-                <div
-                  id="adm-filename"
-                 
-                 class="moved-inline-style-123"></div>
-              </div>
-              <input
-                id="adm-file"
-                type="file"
-                accept="application/pdf"
-               
-                data-inline-change="1"
-               class="moved-inline-style-124"/>
-            </div>
-            <button
-              data-inline-click="122"
-             
-             class="moved-inline-style-125">
-              &#8679; Upload Article
-            </button>
-            <div
-              id="adm-upload-status"
-             
-             class="moved-inline-style-126"></div>
-          </div>
-          <!-- Article list -->
-          <div>
-            <div
-             
-             class="moved-inline-style-127">
-              <div
-               
-               class="moved-inline-style-128">
-                Uploaded Articles
-              </div>
-              <div
-                id="adm-count"
-               
-               class="moved-inline-style-129"></div>
-            </div>
-            <div
-              id="admin-article-list"
-             
-             class="moved-inline-style-130"></div>
-          </div>
-        </div>
-        <!-- Export / Import -->
-        <div
-         
-         class="moved-inline-style-131">
-          <div
-           
-           class="moved-inline-style-132">
-            Articles are stored in your browser. Export a backup to transfer
-            across devices.
-          </div>
-          <div class="moved-inline-style-133">
-            <button
-              data-inline-click="123"
-             
-             class="moved-inline-style-134">
-              &#8681; Export Backup
-            </button>
-            <button
-              data-inline-click="124"
-             
-             class="moved-inline-style-135">
-              &#8679; Import Backup
-            </button>
-            <input
-              id="import-file"
-              type="file"
-              accept=".json"
-             
-              data-inline-change="2"
-             class="moved-inline-style-136"/>
-          </div>
-        </div>
-      </div>
     </div>
 
     <!-- ══════════════════════════════════════════════════════════
